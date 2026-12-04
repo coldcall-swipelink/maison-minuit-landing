@@ -119,7 +119,7 @@
 
   /* ---------- Bandeau + barre d'appel mobile ---------- */
   var nav = $("#nav"), bar = $(".callbar"), hero = $(".hero");
-  var rootEl = document.documentElement, stepsEl = $(".steps"), ticking = false;
+  var rootEl = document.documentElement, routeEl = $("#route"), markers = $$(".rstep__marker"), carEl = $(".route__car"), ticking = false;
   function onScroll() {
     ticking = false;
     var y = window.scrollY, vh = window.innerHeight;
@@ -129,11 +129,29 @@
     var max = Math.max(1, rootEl.scrollHeight - vh);
     rootEl.style.setProperty("--charge", Math.min(1, y / max).toFixed(4));
     rootEl.classList.toggle("is-charged", y / max > 0.985);
-    // le marquage des étapes se peint pendant le défilement
-    if (stepsEl) {
-      var r = stepsEl.getBoundingClientRect();
-      var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height * 0.9)));
-      stepsEl.style.setProperty("--paint", p.toFixed(3));
+    // la voiture avance sur la route pendant le défilement et allume les étapes qu'elle dépasse
+    if (routeEl) {
+      var r = routeEl.getBoundingClientRect();
+      var vertical = window.innerWidth < 761, p;
+      if (vertical) {
+        // la voiture reste à ~60 % de la hauteur de l'écran pendant qu'on descend
+        var carL = 96;
+        p = (vh * 0.6 - carL / 2 - r.top) / Math.max(1, r.height - carL);
+      } else {
+        // la route traverse l'écran : départ quand elle entre, arrivée quand elle atteint le haut
+        p = (vh * 0.88 - r.top) / (vh * 0.62);
+      }
+      p = reduce ? 1 : Math.min(1, Math.max(0, p));
+      routeEl.style.setProperty("--drive", p.toFixed(4));
+      routeEl.style.setProperty("--route-w", r.width + "px");
+      routeEl.style.setProperty("--route-h", r.height + "px");
+      var c = carEl.getBoundingClientRect();
+      var head = vertical ? c.bottom : c.right;
+      markers.forEach(function (m) {
+        var mr = m.getBoundingClientRect(), mid = vertical ? (mr.top + mr.bottom) / 2 : (mr.left + mr.right) / 2;
+        m.parentNode.classList.toggle("is-reached", head >= mid);
+      });
+      routeEl.classList.toggle("is-arrived", p > 0.985);
     }
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });

@@ -457,40 +457,134 @@ html.js.intro-done .hero__cta { animation: rise 1.2s var(--ease) 1.7s backwards;
 }
 
 /* =====================================================================
-   ÉTAPES — marquage au sol peint au pochoir
+   COMMENT ÇA MARCHE — la route
    ===================================================================== */
-.steps {
-  list-style: none; margin: 0 auto; padding: 0; max-width: 1000px; position: relative;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 48px); text-align: center;
+.route { --drive: 0; --road: 112px; --car-l: 128px; --car-w: 64px; position: relative; max-width: var(--wrap); margin: 0 auto; }
+.route__road {
+  position: absolute; left: 0; right: 0; top: 0; height: var(--road); border-radius: 6px; overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, var(--jaune) 0 38px, transparent 38px 66px) 0 50% / 100% 5px no-repeat,
+    linear-gradient(#d9d3c7, #d9d3c7) 0 11px / 100% 3px no-repeat,
+    linear-gradient(#d9d3c7, #d9d3c7) 0 calc(100% - 11px) / 100% 3px no-repeat,
+    var(--tex-pores),
+    linear-gradient(180deg, #2c2926, #1c1a18 50%, #24211f);
+  background-size: 100% 5px, 100% 3px, 100% 3px, 256px, auto;
+  box-shadow: inset 0 10px 20px rgba(0, 0, 0, .45), inset 0 -10px 20px rgba(0, 0, 0, .45), 0 24px 40px -20px rgba(0, 0, 0, .8);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 100%); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 100%);
 }
-.steps::before {
-  content: ""; position: absolute; top: 55px; left: 16.6%; right: 16.6%; height: 6px;
-  background: repeating-linear-gradient(90deg, var(--jaune) 0 34px, transparent 34px 56px);
-  opacity: .8;
-  -webkit-mask-image: var(--tex-scratch); mask-image: var(--tex-scratch); -webkit-mask-size: 300px; mask-size: 300px;
+/* lumière des phares laissée derrière la voiture */
+.route__trail {
+  position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--drive) * (100% - var(--car-l)) + var(--car-l) * .5);
+  background: linear-gradient(90deg, transparent, rgba(255, 190, 110, .1) 60%, rgba(255, 200, 120, .2));
 }
-.step { position: relative; min-width: 0; }
-.step__n {
-  position: relative; display: grid; place-items: center; width: 116px; height: 116px; margin: 0 auto 18px;
-  font-family: var(--f-stencil); font-weight: 800; font-size: 5.4rem; line-height: 1; color: var(--jaune);
-  background: radial-gradient(circle, var(--mur-profond) 62%, transparent 70%);
+.route__car {
+  position: absolute; top: 50%; left: 0; width: var(--car-l); height: var(--car-w); margin-top: calc(var(--car-w) / -2 + 18px);
+  transform: translateX(calc(var(--drive) * (var(--route-w, 1140px) - var(--car-l))));
+  will-change: transform;
 }
-.step__n span { -webkit-mask-image: var(--tex-scratch); mask-image: var(--tex-scratch); -webkit-mask-size: 240px; mask-size: 240px; }
-.step h3 { font-family: var(--f-cond); font-weight: 700; font-size: 1.6rem; text-transform: uppercase; letter-spacing: .04em; color: var(--halo-blanc); margin-bottom: 6px; }
-.step p { max-width: 28ch; margin: 0 auto; color: var(--beige-doux); }
+.route__car svg { position: relative; z-index: 1; width: 100%; height: 100%; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .6)); }
+/* faisceau des phares */
+.route__car::before {
+  content: ""; position: absolute; left: 88%; top: 50%; width: 170px; height: 90px; margin-top: -45px;
+  background: radial-gradient(ellipse 100% 50% at 0% 50%, rgba(255, 238, 205, .5), rgba(255, 220, 160, .14) 55%, transparent 75%);
+  clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 62%);
+}
+.route__beacon { fill: #ff9a1a; animation: beacon 1s steps(2) infinite; }
+.route__car::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px 0 0 -48px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 160, 40, .45), transparent 65%); animation: beaconGlow 1s ease-in-out infinite;
+}
+@keyframes beacon { 50% { fill: #5a3410; } }
+@keyframes beaconGlow { 50% { opacity: .15; } }
+/* ligne d'arrivée en damier */
+.route__finish {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 26px;
+  background: conic-gradient(#f1ede4 25%, #141110 0 50%, #f1ede4 0 75%, #141110 0) 0 0 / 13px 13px;
+  box-shadow: -6px 0 12px rgba(0, 0, 0, .4);
+}
+
+.route__steps {
+  list-style: none; margin: 0; padding: 0; position: relative;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px);
+}
+.rstep { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+/* panneau rond posé sur la route */
+.rstep__marker {
+  position: relative; z-index: 2; display: grid; place-items: center;
+  width: 78px; height: 78px; margin: calc((var(--road) - 78px) / 2) 0; border-radius: 50%;
+  background: #151210; box-shadow: 0 0 0 5px #f1ede4, 0 0 0 7px #141110, 0 12px 20px rgba(0, 0, 0, .55);
+  transition: background-color .45s var(--ease), box-shadow .45s var(--ease), transform .45s var(--ease);
+}
+.rstep__marker span { font-family: var(--f-stencil); font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--jaune); transition: color .45s; }
+.rstep.is-reached .rstep__marker {
+  background: var(--jaune); transform: scale(1.08);
+  box-shadow: 0 0 0 5px #141110, 0 0 0 7px var(--jaune), 0 0 34px rgba(255, 196, 40, .75), 0 12px 20px rgba(0, 0, 0, .55);
+}
+.rstep.is-reached .rstep__marker span { color: var(--noir); }
+/* carte d'étape : plaque d'acier reliée au panneau */
+.rstep__card {
+  position: relative; width: 100%; margin-top: 26px; padding: 30px 24px 24px;
+  background:
+    radial-gradient(circle at 14px 14px, #8a7f76 0 3px, #2a2522 3.5px 4.5px, transparent 5px),
+    radial-gradient(circle at calc(100% - 14px) 14px, #8a7f76 0 3px, #2a2522 3.5px 4.5px, transparent 5px),
+    var(--tex-pores),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .028) 0 1px, transparent 1px 3px),
+    linear-gradient(165deg, #3d3531, #24201d 70%);
+  background-size: auto, auto, 256px, auto, auto;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), inset 0 -2px 0 rgba(0, 0, 0, .5), 0 26px 40px -24px rgba(0, 0, 0, .8);
+  transition: box-shadow .6s var(--ease), transform .6s var(--ease);
+}
+/* tige qui relie la carte au panneau */
+.rstep__card::before { content: ""; position: absolute; left: 50%; top: -26px; width: 4px; height: 26px; margin-left: -2px; background: linear-gradient(#8a8a85, #4a4744); }
+.rstep.is-reached .rstep__card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), inset 0 -2px 0 rgba(0, 0, 0, .5), inset 0 3px 0 var(--jaune), 0 30px 46px -24px rgba(0, 0, 0, .85); }
+.rstep__tag { position: absolute; right: 16px; top: 12px; font-family: var(--f-stencil); font-weight: 800; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(242, 183, 5, .45); }
+.rstep__icon { width: 34px; height: 34px; color: var(--jaune); margin-bottom: 12px; }
+.rstep__card h3 { font-family: var(--f-cond); font-weight: 700; font-size: 1.6rem; line-height: 1.1; text-transform: uppercase; letter-spacing: .03em; color: var(--halo-blanc); margin-bottom: 8px; }
+.rstep__card > p:not(.rstep__tag) { color: var(--beige-doux); margin-bottom: 16px; }
+.rstep__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.rstep__chips li {
+  padding: 5px 10px 4px; font-family: var(--f-cond); font-weight: 600; font-size: .9rem; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--beige); background: rgba(0, 0, 0, .28); box-shadow: inset 0 0 0 1px rgba(242, 183, 5, .3);
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+.route__end { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: clamp(40px, 6vw, 64px); text-align: center; }
+.route__end p { font-family: var(--f-cond); font-weight: 600; font-size: 1.25rem; letter-spacing: .06em; text-transform: uppercase; color: var(--beige); }
+.route.is-arrived .route__finish { box-shadow: -6px 0 12px rgba(0, 0, 0, .4), 0 0 30px rgba(255, 220, 120, .5); }
+
+/* --- téléphone : route verticale à gauche, la voiture descend --- */
 @media (max-width: 760px) {
-  .steps { grid-template-columns: 1fr; text-align: left; max-width: 460px; gap: 26px; }
-  .steps::before { top: 58px; bottom: 58px; left: 55px; right: auto; width: 6px; height: auto; background: repeating-linear-gradient(180deg, var(--jaune) 0 30px, transparent 30px 50px); }
-  .step { display: grid; grid-template-columns: 116px 1fr; column-gap: 18px; align-items: center; }
-  .step__n { grid-row: span 2; margin: 0; }
-  .step h3 { margin: 0; align-self: end; }
-  .step p { margin: 0; align-self: start; }
+  .route { --road: 76px; --car-l: 96px; --car-w: 48px; }
+  .route__road {
+    left: 0; right: auto; top: 0; bottom: 0; width: var(--road); height: auto;
+    background:
+      repeating-linear-gradient(180deg, var(--jaune) 0 30px, transparent 30px 52px) 50% 0 / 4px 100% no-repeat,
+      linear-gradient(#d9d3c7, #d9d3c7) 8px 0 / 3px 100% no-repeat,
+      linear-gradient(#d9d3c7, #d9d3c7) calc(100% - 8px) 0 / 3px 100% no-repeat,
+      var(--tex-pores),
+      linear-gradient(90deg, #2c2926, #1c1a18 50%, #24211f);
+    background-size: 4px 100%, 3px 100%, 3px 100%, 256px, auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 3%, #000 100%); mask-image: linear-gradient(180deg, transparent, #000 3%, #000 100%);
+  }
+  .route__trail { width: auto; right: 0; height: calc(var(--drive) * (100% - var(--car-l)) + var(--car-l) * .5); background: linear-gradient(180deg, transparent, rgba(255, 190, 110, .12) 60%, rgba(255, 200, 120, .22)); }
+  .route__car {
+    top: 0; left: 50%; margin: 0;
+    transform: translate(-50%, calc(var(--drive) * (var(--route-h, 900px) - var(--car-l)))) translateY(calc(var(--car-l) / 2 - var(--car-w) / 2)) rotate(90deg);
+  }
+  .route__finish { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 24px; background-size: 12px 12px; }
+  .route__steps { grid-template-columns: 1fr; gap: 26px; padding-bottom: 40px; }
+  .rstep { display: grid; grid-template-columns: var(--road) minmax(0, 1fr); align-items: start; column-gap: 18px; }
+  .rstep__marker { width: 56px; height: 56px; margin: 10px auto 0; }
+  .rstep__marker span { font-size: 2rem; }
+  .rstep__card { margin-top: 0; padding: 24px 18px 20px; }
+  .rstep__card::before { left: -18px; top: 36px; width: 18px; height: 4px; margin: 0; background: linear-gradient(90deg, #4a4744, #8a8a85); }
+  .rstep__card h3 { font-size: 1.4rem; }
+  .rstep__chips { gap: 6px; }
+  .rstep__chips li { font-size: .8rem; padding: 4px 8px 3px; letter-spacing: .03em; }
+  .route__end { padding-left: calc(var(--road) + 18px); align-items: stretch; text-align: left; }
+  .route__end .btn { width: 100%; }
 }
-@media (max-width: 400px) {
-  .step { grid-template-columns: 88px 1fr; }
-  .step__n { width: 88px; height: 88px; font-size: 4rem; }
-  .steps::before { left: 41px; top: 44px; bottom: 44px; }
-}
+@media (prefers-reduced-motion: reduce) { .route__beacon, .route__car::after { animation: none !important; } }
 
 /* =====================================================================
    ZONE — radar d'intervention + plaques d'immatriculation au mur
@@ -733,9 +827,6 @@ html.js:not(.intro-done) .charge-bar { opacity: 0; }
 html.js.intro-done .hero__sweep::before { animation: headlights 10s cubic-bezier(.45, 0, .25, 1) 2.6s infinite; }
 @keyframes headlights { 0% { transform: translateX(-120%) skewX(-12deg); } 26%, 100% { transform: translateX(260%) skewX(-12deg); } }
 
-/* marquage des étapes peint au fil du défilement */
-.steps::before { clip-path: inset(0 calc((1 - var(--paint, 1)) * 100%) 0 0); }
-@media (max-width: 760px) { .steps::before { clip-path: inset(0 0 calc((1 - var(--paint, 1)) * 100%) 0); } }
 
 /* étincelle au toucher du bouton d'appel */
 .btn.is-zap, .callbar.is-zap { animation: zap .5s ease-out; }
