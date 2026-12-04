@@ -355,7 +355,7 @@
       if (started) return;
       started = true; clearTimeout(guard);
       run();
-      setTimeout(finish, 5000);
+      setTimeout(finish, 4700);   // au pic de l'éclair
       setTimeout(function () { if (finished) video.pause(); }, 6200);
     });
     var pr = video.play(); if (pr && pr.catch) pr.catch(function () { clearTimeout(guard); fallback(); });
