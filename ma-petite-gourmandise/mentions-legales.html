@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentions légales — Ma petite Gourmandise</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fde4ec">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    body { background: var(--creme); }
+    .legal { max-width: 760px; margin: 0 auto; padding: 120px var(--gutter) 80px; }
+    .legal__back { position: absolute; top: 16px; left: var(--gutter); display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 400 1.6rem var(--f-script); color: var(--framboise); }
+    .legal__back img { width: 44px; height: 44px; border-radius: 50%; }
+    .legal h1 { text-align: center; margin-bottom: 40px; }
+    .legal h2 { font: 600 1.6rem var(--f-serif); margin: 44px 0 14px; color: var(--framboise); }
+    .legal p { color: var(--prune-doux); }
+    .legal dl { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 10px 24px; margin: 0; }
+    .legal dt { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--rose); padding-top: .3em; font-weight: 700; }
+    .legal dd { margin: 0; overflow-wrap: anywhere; }
+    .legal a { color: var(--framboise); }
+    .todo { color: #c0627e; font-style: italic; }
+    @media (max-width: 560px) { .legal dl { grid-template-columns: 1fr; gap: 2px; } .legal dd { margin-bottom: 12px; } }
+  </style>
+</head>
+<body>
+  <a class="legal__back" href="./"><img src="assets/img/logo-sm.webp" alt="" width="44" height="44"><span>Gourmandise</span></a>
+  <main class="legal">
+    <h1 class="title">Mentions <em>légales</em></h1>
+
+    <h2>Éditeur du site</h2>
+    <dl id="editeur"></dl>
+
+    <h2>Hébergement</h2>
+    <p id="hebergeur"></p>
+
+    <h2>Données personnelles</h2>
+    <p>Ce site ne contient aucun formulaire, aucun outil de mesure d’audience et aucun traceur publicitaire : il ne dépose aucun cookie.</p>
+    <p>La carte de la section « Horaires &amp; accès » est fournie par Google Maps. Elle ne se charge que si vous cliquez sur « Afficher la carte » ; Google peut alors déposer ses propres cookies, conformément à sa politique de confidentialité.</p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Le nom, le logo et les visuels Ma petite Gourmandise sont la propriété de l’éditeur du site. Toute reproduction sans autorisation est interdite.</p>
+
+    <h2>Polices de caractères</h2>
+    <p>Great Vibes, Cormorant Garamond et Quicksand, sous licence SIL Open Font License, hébergées sur ce site.</p>
+
+    <p style="margin-top:56px;text-align:center"><a href="./">← Retour au site</a></p>
+  </main>
+  <script src="assets/js/config.js"></script>
+  <script>
+    (function () {
+      var L = (window.MPG && window.MPG.legal) || {}, M = window.MPG || {};
+      var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+      var v = function (x) { return x ? esc(x) : '<span class="todo">À compléter</span>'; };
+      var a = M.adresse || {};
+      var rows = [
+        ["Raison sociale", L.raisonSociale], ["Forme juridique", L.forme], ["SIRET", L.siret],
+        ["Adresse", [a.rue, a.ville].filter(Boolean).join(", ")], ["Directeur de la publication", L.directeur],
+        ["Contact", M.email || M.telephone]
+      ];
+      document.getElementById("editeur").innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + v(r[1]) + "</dd>"; }).join("");
+      document.getElementById("hebergeur").innerHTML = v(L.hebergeur);
+    })();
+  </script>
+</body>
+</html>

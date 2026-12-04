@@ -1,0 +1,249 @@
+(function () {
+  "use strict";
+  var C = window.MPG || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var root = document.documentElement;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================================================================ OUVERTURE */
+  var intro = $("#intro");
+  if (intro && root.classList.contains("intro-on")) {
+    var timers = [], done = false;
+    var finish = function () {
+      if (done) return; done = true;
+      timers.forEach(clearTimeout);
+      intro.classList.add("is-play", "is-untie", "is-open");
+      root.classList.remove("intro-on");
+      try { sessionStorage.setItem("mpg-intro", "1"); } catch (e) {}
+      setTimeout(function () { intro.remove(); }, 1100);
+      ["click", "keydown", "wheel", "touchmove"].forEach(function (ev) { window.removeEventListener(ev, skip, true); });
+    };
+    var skip = function (e) {
+      if (done) return;
+      // un premier geste accélère : on dénoue immédiatement
+      if (!intro.classList.contains("is-untie")) {
+        timers.forEach(clearTimeout); timers = [];
+        intro.classList.add("is-play", "is-untie");
+        timers.push(setTimeout(finish, 450));
+      }
+      if (e && e.type === "keydown" && e.key === "Tab") return;
+    };
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { intro.classList.add("is-play"); });
+    });
+    timers.push(setTimeout(function () { intro.classList.add("is-untie"); }, 2000));
+    timers.push(setTimeout(finish, 2650));
+    ["click", "keydown", "wheel", "touchmove"].forEach(function (ev) { window.addEventListener(ev, skip, { capture: true, passive: true }); });
+  } else if (intro) {
+    intro.remove();
+  }
+
+  /* ================================================================ NAV */
+  var nav = $("#nav"), dock = $("#dock");
+  var onScroll = function () {
+    var y = window.scrollY;
+    nav.classList.toggle("is-scrolled", y > 20);
+    if (dock) dock.classList.toggle("is-on", y > window.innerHeight * .6);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  var burger = $(".nav__burger");
+  if (burger) {
+    burger.addEventListener("click", function () {
+      var open = !nav.classList.contains("is-menu");
+      nav.classList.toggle("is-menu", open);
+      burger.setAttribute("aria-expanded", open);
+    });
+    $$(".nav__links a").forEach(function (a) {
+      a.addEventListener("click", function () { nav.classList.remove("is-menu"); burger.setAttribute("aria-expanded", "false"); });
+    });
+  }
+
+  // lien actif selon la section visible
+  if ("IntersectionObserver" in window) {
+    var links = $$(".nav__links a");
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ["carte", "borne", "maison", "ouverture"].forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+  }
+
+  /* ================================================================ BANDEAU */
+  var mq = $("#marquee");
+  if (mq && C.bandeau && C.bandeau.length) {
+    var heart = '<svg viewBox="0 0 24 24"><use href="#heart"/></svg>';
+    var one = C.bandeau.map(function (t) { return "<span>" + esc(t) + heart + "</span>"; }).join("");
+    mq.innerHTML = one + one + one + one;
+  }
+
+  /* ================================================================ CARTE */
+  var CATS = { sucre: "Douceur", sale: "Salé", boisson: "Boisson" };
+  var menu = $("#menu");
+  if (menu && C.produits) {
+    menu.innerHTML = C.produits.map(function (p) {
+      var art = p.image
+        ? '<img src="' + esc(p.image) + '" alt="' + esc(p.nom) + '" loading="lazy">'
+        : window.MPG_ICON(p.icone);
+      return '<li class="dish dish--' + esc(p.categorie) + '" data-cat="' + esc(p.categorie) + '">' +
+        '<div class="dish__art">' + (p.badge ? '<span class="dish__badge">' + esc(p.badge) + "</span>" : "") + art + "</div>" +
+        '<div class="dish__body"><div class="dish__top"><h3>' + esc(p.nom) + "</h3>" +
+        (p.prix ? '<span class="dish__price">' + esc(p.prix) + "</span>" : "") + "</div>" +
+        "<p>" + esc(p.texte) + "</p>" +
+        '<span class="dish__cat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>' + esc(CATS[p.categorie] || "") + "</span></div></li>";
+    }).join("");
+
+    var tabs = $$(".tabs [data-filter]");
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        var f = t.getAttribute("data-filter");
+        tabs.forEach(function (o) { o.setAttribute("aria-selected", o === t); });
+        var i = 0;
+        $$(".dish", menu).forEach(function (d) {
+          var show = f === "tout" || d.getAttribute("data-cat") === f;
+          d.classList.toggle("is-hidden", !show);
+          if (show) {
+            d.classList.remove("is-in"); d.style.setProperty("--d", (i++ * .06) + "s");
+            void d.offsetWidth; d.classList.add("is-in");
+          }
+        });
+      });
+    });
+  }
+
+  /* ================================================================ APPARITIONS */
+  var revealables = $$(".reveal, .dish");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        if (el.classList.contains("dish")) {
+          var sibs = $$(".dish:not(.is-hidden)", menu);
+          el.style.setProperty("--d", ((sibs.indexOf(el) % 3) * .09) + "s");
+        }
+        el.classList.add("is-in"); io.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+    revealables.forEach(function (el) { io.observe(el); });
+  } else {
+    revealables.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ================================================================ HORAIRES */
+  var DAYS = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+  var ORDER = [1, 2, 3, 4, 5, 6, 0];
+  var H = C.horaires || {};
+  var slots = function (d) { return (H[d] || []).filter(function (s) { return s && s[0] && s[1]; }); };
+  var toMin = function (t) { var p = String(t).split(":"); return (+p[0]) * 60 + (+p[1] || 0); };
+  var fmt = function (t) { return t === "24:00" ? "minuit" : t.replace(":", "h").replace(/h00$/, "h"); };
+  var allDay = function (d) { var s = slots(d); return s.length === 1 && toMin(s[0][0]) === 0 && toMin(s[0][1]) >= 1440; };
+  var always = ORDER.every(allDay);
+  var everyDay = ORDER.every(function (d) { return slots(d).length > 0; });
+
+  // heure de Paris, quel que soit le fuseau du visiteur
+  function parisNow() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+      var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+      return { day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday), min: (+o.hour) * 60 + (+o.minute) };
+    } catch (e) { var d = new Date(); return { day: d.getDay(), min: d.getHours() * 60 + d.getMinutes() }; }
+  }
+
+  function status() {
+    if (always) return { open: true, text: "Ouvert maintenant · 24h/24" };
+    var now = parisNow();
+    var today = slots(now.day);
+    for (var i = 0; i < today.length; i++) {
+      var a = toMin(today[i][0]), b = toMin(today[i][1]);
+      if (now.min >= a && now.min < b) return { open: true, text: "Ouvert · jusqu’à " + fmt(today[i][1]) };
+    }
+    for (var k = 0; k < 8; k++) {
+      var d = (now.day + k) % 7, s = slots(d);
+      for (var j = 0; j < s.length; j++) {
+        if (k === 0 && toMin(s[j][0]) <= now.min) continue;
+        var when = k === 0 ? "aujourd’hui" : k === 1 ? "demain" : DAYS[d].toLowerCase();
+        return { open: false, text: "Fermé · ouvre " + when + " à " + fmt(s[j][0]) };
+      }
+    }
+    return { open: false, text: "Fermé pour le moment" };
+  }
+
+  function paintStatus() {
+    var st = status();
+    $$("[data-status]").forEach(function (el) {
+      el.classList.toggle("is-open", st.open); el.classList.toggle("is-closed", !st.open);
+      $("[data-status-text]", el).textContent = st.text;
+    });
+  }
+  paintStatus(); setInterval(paintStatus, 60000);
+
+  var hoursShort = always ? "Ouvert 24h/24 · 7j/7" : everyDay ? "Ouvert 7j/7" : "Horaires ci-dessous";
+  $$("[data-hours-short]").forEach(function (el) { el.textContent = hoursShort; });
+  if (always) $$("[data-hours-feature]").forEach(function (el) { el.textContent = "Ouverte 24h/24, même quand tout est fermé"; });
+
+  var hl = $("#hours");
+  if (hl) {
+    if (always) {
+      hl.outerHTML = '<div class="hours__big"><strong>24h/24</strong><span>7 jours sur 7</span></div>';
+    } else {
+      var todayIdx = parisNow().day;
+      hl.innerHTML = ORDER.map(function (d) {
+        var s = slots(d), cls = d === todayIdx ? ' class="is-today"' : "";
+        var txt = !s.length ? "Fermé" : allDay(d) ? "24h/24" : s.map(function (x) { return fmt(x[0]) + " – " + fmt(x[1]); }).join(" · ");
+        return "<dt" + cls + ">" + DAYS[d] + "</dt><dd" + cls + ">" + esc(txt) + "</dd>";
+      }).join("");
+    }
+  }
+  var rs = $("#reassort"); if (rs) rs.textContent = C.reassort || "";
+  var pay = $("[data-paiement]"); if (pay && C.paiement) pay.textContent = C.paiement + ".";
+
+  /* ================================================================ ADRESSE & CARTE */
+  var A = C.adresse || {};
+  var full = [A.rue, A.ville].filter(Boolean).join(", ") || "Boulogne-Billancourt";
+  var mapsQuery = encodeURIComponent((A.rue ? full : "Boulogne-Billancourt 92100") + ", France");
+  var dirUrl = "https://www.google.com/maps/dir/?api=1&destination=" + mapsQuery;
+  var addr = $("#address");
+  if (addr) addr.innerHTML = A.rue ? esc(A.rue) + "<br>" + esc(A.ville) : esc(A.ville || "Boulogne-Billancourt");
+  var hint = $("#address-hint"); if (hint) hint.textContent = A.precision || (A.rue ? "" : "Adresse exacte bientôt en ligne.");
+  $$("[data-directions]").forEach(function (a) {
+    if (!A.rue) return;   // sans adresse précise, on reste sur la section
+    a.href = dirUrl; a.target = "_blank"; a.rel = "noopener";
+  });
+  var mapBtn = $("#map-load"), map = $("#map");
+  if (mapBtn && map) {
+    mapBtn.addEventListener("click", function () {
+      mapBtn.textContent = "Chargement…";
+      map.hidden = false;
+      map.addEventListener("load", function () { map.parentNode.classList.add("is-loaded"); });
+      map.src = "https://www.google.com/maps?q=" + mapsQuery + "&z=" + (A.rue ? 16 : 13) + "&output=embed";
+    });
+  }
+
+  /* ================================================================ CONTACTS */
+  var tel = (C.telephone || "").replace(/[^\d+]/g, "");
+  var items = [];
+  if (C.instagram) items.push({ i: "i-insta", t: "@" + C.instagram, h: "https://instagram.com/" + encodeURIComponent(C.instagram), ext: 1, label: "Instagram" });
+  if (C.whatsapp) items.push({ i: "i-wa", t: "WhatsApp", h: "https://wa.me/" + C.whatsapp, ext: 1, label: "WhatsApp" });
+  if (tel) items.push({ i: "i-phone", t: C.telephone, h: "tel:" + tel, label: "Téléphone" });
+  if (C.email) items.push({ i: "i-mail", t: C.email, h: "mailto:" + C.email, label: "E-mail" });
+  if (C.snapchat) items.push({ i: "i-snap", t: "Snapchat", h: "https://snapchat.com/add/" + encodeURIComponent(C.snapchat), ext: 1, label: "Snapchat" });
+  if (C.tiktok) items.push({ i: "i-tiktok", t: "TikTok", h: "https://tiktok.com/@" + encodeURIComponent(C.tiktok), ext: 1, label: "TikTok" });
+  var cl = $("#contacts-list");
+  if (items.length && cl) {
+    $("#contacts").hidden = false;
+    cl.innerHTML = items.map(function (c) {
+      return '<li><a class="chip" href="' + esc(c.h) + '"' + (c.ext ? ' target="_blank" rel="noopener"' : "") + '><svg aria-hidden="true"><use href="#' + c.i + '"/></svg>' + esc(c.t) + "</a></li>";
+    }).join("");
+  }
+  var fs = $("#footer-social");
+  if (fs) fs.innerHTML = items.map(function (c) {
+    return '<li><a href="' + esc(c.h) + '" aria-label="' + esc(c.label) + '"' + (c.ext ? ' target="_blank" rel="noopener"' : "") + '><svg aria-hidden="true"><use href="#' + c.i + '"/></svg></a></li>';
+  }).join("");
+
+  var yr = $("#year"); if (yr) yr.textContent = new Date().getFullYear();
+})();
