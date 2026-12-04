@@ -18,7 +18,10 @@
   <script>
     document.documentElement.classList.add("js");
     try {
-      if (!sessionStorage.getItem("mpg-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // pas d'ouverture en revenant des mentions légales ou avec le bouton « retour »
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      var fromSite = /mentions-legales/.test(document.referrer) || (nav && nav.type === "back_forward");
+      if (!fromSite && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("intro-on");
       }
     } catch (e) {}

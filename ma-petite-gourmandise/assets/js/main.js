@@ -10,7 +10,15 @@
   /* ================================================================ OUVERTURE */
   var intro = $("#intro");
   if (intro && root.classList.contains("intro-on")) {
-    var started = false, timers = [];
+    var started = false, closed = false, timers = [];
+    var events = ["click", "keydown", "wheel", "touchstart"], onInput;
+    var close = function () {
+      if (closed) return; closed = true;
+      timers.forEach(clearTimeout);
+      events.forEach(function (ev) { window.removeEventListener(ev, onInput, true); });
+      if (intro.parentNode) intro.remove();
+      root.classList.remove("intro-on", "intro-reveal");
+    };
     var at = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
     intro.classList.add("is-live");
 
@@ -24,27 +32,25 @@
     }
     burst.innerHTML = html;
 
-    var events = ["click", "keydown", "wheel", "touchstart"];
     var open = function (fast) {
       if (started) return; started = true;
       timers.forEach(clearTimeout); timers = [];
       events.forEach(function (ev) { window.removeEventListener(ev, onInput, true); });
       intro.classList.add("s1", "s2");                         // dénouage
-      at(fast ? 380 : 560, function () { intro.classList.add("s3"); });          // ruban vertical
-      at(fast ? 760 : 1050, function () {                                        // ouverture
+      at(fast ? 380 : 520, function () { intro.classList.add("s3"); });          // ruban vertical
+      at(fast ? 760 : 900, function () {                                        // ouverture
         intro.classList.add("s4"); root.classList.add("intro-reveal");
       });
-      at(fast ? 1700 : 2000, function () { intro.classList.add("s5"); });
-      at(fast ? 2500 : 2800, function () {
-        intro.remove(); root.classList.remove("intro-on", "intro-reveal");
-      });
-      try { sessionStorage.setItem("mpg-intro", "1"); } catch (e) {}
+      at(fast ? 1700 : 1850, function () { intro.classList.add("s5"); });
+      at(fast ? 2400 : 2550, close);
     };
-    var onInput = function (e) { if (e.type === "keydown" && e.key === "Tab") return; open(true); };
+    onInput = function (e) { if (e.type === "keydown" && e.key === "Tab") return; open(true); };
     events.forEach(function (ev) { window.addEventListener(ev, onInput, { capture: true, passive: true }); });
 
     requestAnimationFrame(function () { requestAnimationFrame(function () { intro.classList.add("s1"); }); });
-    at(4300, function () { open(false); });                    // s'ouvre tout seul si on ne touche à rien
+    at(2700, function () { open(false); });                    // s'ouvre tout seul si on ne touche à rien
+    setTimeout(close, 8000);                                   // sécurité : jamais bloqué derrière le paquet
+    window.addEventListener("pageshow", function (e) { if (e.persisted) close(); });
   } else if (intro) {
     intro.remove();
   }

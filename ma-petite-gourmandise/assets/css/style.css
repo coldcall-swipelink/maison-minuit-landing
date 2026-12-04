@@ -286,7 +286,7 @@ main, .nav { transition: transform 1.4s var(--ease), opacity 1.2s var(--ease), f
   margin: -.08em 0 0 -.04em; text-shadow: 0 2px 0 #fff, 0 16px 40px rgba(184,48,95,.18);
   background: linear-gradient(100deg, var(--framboise-2) 20%, #d64a7d 45%, var(--framboise) 60%); -webkit-background-clip: text; background-clip: text;
 }
-@supports (-webkit-background-clip: text) { .hero__script { color: transparent; text-shadow: none; filter: drop-shadow(0 10px 22px rgba(184,48,95,.18)); } }
+@supports (-webkit-background-clip: text) { .hero__script { color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; } }
 .hero__by { display: flex; align-items: center; gap: 14px; margin-top: 8px; font: 400 clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem)/1 var(--f-script); color: var(--framboise); max-width: 26rem; }
 .hero__by i { flex: 1; height: 1.5px; background: linear-gradient(90deg, transparent, var(--ruban), transparent); }
 .hero__lead { max-width: 33rem; color: var(--prune-doux); font-size: clamp(1.02rem, .95rem + .3vw, 1.15rem); }
