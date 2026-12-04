@@ -152,10 +152,17 @@
 
       <div class="hero__text">
         <p class="status" data-status><span class="status__dot"></span><span data-status-text>Distributeur de pâtisseries maison</span></p>
-        <h1 class="hero__title">
-          <span class="hero__ma">Ma petite</span>
-          <span class="hero__script">Gourmandise</span>
-          <span class="hero__by"><i></i>By Y.A<i></i></span>
+        <h1 class="hero__title" aria-label="Ma petite Gourmandise, by Y.A">
+          <span class="hero__ma" aria-hidden="true">
+            <svg class="hero__spark hero__spark--l" viewBox="0 0 24 24"><use href="#sparkle"/></svg>
+            Ma petite
+            <svg class="hero__heart" viewBox="0 0 40 40"><path d="M20 33C9 25 5 18 7.5 12.5 10 7 17 7 20 12.5 23 7 30 7 32.5 12.5 35 18 31 25 20 33Z"/></svg>
+          </span>
+          <span class="hero__script" aria-hidden="true"><span>Gourmandise</span></span>
+          <svg class="hero__swash" viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M8 30C90 12 170 8 250 18S410 40 500 26C540 20 572 10 592 6"/>
+          </svg>
+          <span class="hero__by" aria-hidden="true"><i></i>By Y.A<i></i></span>
         </h1>
         <p class="hero__lead">
           Tiramisu, cheesecake, cookies, bagels… nos douceurs <strong>faites maison</strong>
