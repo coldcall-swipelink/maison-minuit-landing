@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Démarre Ta Caisse — Dépannage batterie en région parisienne</title>
-  <meta name="description" content="Batterie à plat ? Démarre Ta Caisse intervient sur place en région parisienne : redémarrage au booster 30 €, changement de batterie sur devis, diagnostic. Chez vous, au parking ou au bureau.">
+  <meta name="description" content="Batterie à plat ou voyant moteur allumé ? Démarre Ta Caisse intervient sur place en région parisienne : redémarrage au booster 30 €, changement de batterie sur devis, diagnostic auto à la valise. Chez vous, au parking ou au bureau.">
   <meta name="theme-color" content="#1a1512">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
@@ -70,7 +70,7 @@
           <svg viewBox="0 0 24 24"><use href="#i-pin"/></svg>Région parisienne
         </span>
       </h1>
-      <p class="hero__lead">Batterie à plat&nbsp;? On vient à vous et on vous remet sur la route.</p>
+      <p class="hero__lead">Batterie à plat ou voyant allumé&nbsp;? On vient à vous et on vous remet sur la route.</p>
       <div class="hero__cta">
         <a class="btn btn--jaune" data-call href="#contact">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span data-call-label>Appeler maintenant</span>
@@ -93,6 +93,32 @@
       </header>
       <ul class="services" id="services-list" data-stagger></ul>
       <div class="swipe-dots" id="services-dots" aria-hidden="true"></div>
+
+      <!-- tableau de bord : les voyants s'allument comme au contact -->
+      <div class="dash reveal" id="dash">
+        <div class="dash__panel">
+          <ul class="dash__lights" aria-label="Voyants que nous diagnostiquons">
+            <li class="light light--ambre light--hero"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-moteur"/></svg><span>Moteur</span></li>
+            <li class="light light--rouge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-batterie"/></svg><span>Batterie</span></li>
+            <li class="light light--rouge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-huile"/></svg><span>Huile</span></li>
+            <li class="light light--rouge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-temp"/></svg><span>Température</span></li>
+            <li class="light light--ambre"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-abs"/></svg><span>ABS</span></li>
+            <li class="light light--rouge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-frein"/></svg><span>Freinage</span></li>
+          </ul>
+        </div>
+        <div class="dash__text">
+          <p class="stencil-label">// Diagnostic auto</p>
+          <h3>Un voyant s’allume&nbsp;?</h3>
+          <p>
+            Voyant moteur, batterie, huile, ABS… On branche la valise de diagnostic
+            sur la prise OBD de votre véhicule, on lit les codes défaut et on vous
+            explique la panne, sur place.
+          </p>
+          <a class="btn btn--jaune" data-call href="#contact">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span>Faire un diagnostic</span>
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- ============================== ÉTAPES : marquage au sol ============================== -->
@@ -110,7 +136,7 @@
         <li class="step reveal">
           <span class="step__n"><span>2</span></span>
           <h3>On arrive</h3>
-          <p>Un technicien se rend sur place, avec booster et batteries neuves.</p>
+          <p>Un technicien se rend sur place, avec booster, batteries neuves et valise de diagnostic.</p>
         </li>
         <li class="step reveal">
           <span class="step__n"><span>3</span></span>
@@ -167,7 +193,7 @@
   <footer class="footer">
     <svg class="footer__battery" viewBox="0 0 240 160" aria-hidden="true"><use href="#battery"/></svg>
     <p class="footer__name">Démarre ta caisse</p>
-    <p class="footer__tag">Dépannage batterie · Région parisienne</p>
+    <p class="footer__tag">Dépannage batterie · Diagnostic auto · Région parisienne</p>
     <p class="footer__legal">© <span id="year">2026</span> Démarre Ta Caisse</p>
   </footer>
 
@@ -191,6 +217,12 @@
       <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2 5 14h6l-2 8 9-12h-6l2-8z" fill="currentColor"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
       <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.6c.3 2.6 2.6 5 5.4 5.6l1-1.2-1.6-1-.8.6c-1-.4-1.8-1.2-2.2-2.2l.6-.8-1-1.6z" fill="currentColor"/></symbol>
+      <symbol id="w-moteur" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M6 9h2V7h7l2 2h2v2h1.5v-2H22v7h-1.5v-2H19v3h-2l-2 2H9l-1.5-2H6v-2.5H4V17H2v-7h2v1.5h2zM10 5h4M12 5v2"/></symbol>
+      <symbol id="w-batterie" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M6.5 7V5h3v2M14.5 7V5h3v2M6.5 13h3.5M16 11.2v3.6M14.2 13h3.6"/></g></symbol>
+      <symbol id="w-huile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 10.5 5 9h4l1-1.5h4l1.5 1.5 6-2-3.5 6.5a1.5 1.5 0 0 1-1.3.8H6l-1.5-2H2.5z"/><path d="M11 7.5V6M9.5 6h3"/></g><path fill="currentColor" d="M21 15.5s1.3 1.5 1.3 2.3a1.3 1.3 0 0 1-2.6 0c0-.8 1.3-2.3 1.3-2.3z"/></symbol>
+      <symbol id="w-temp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v10.5"/><circle cx="12" cy="16" r="2.6"/><path d="M12 5.5h3M12 8.5h3M12 11.5h3M2.5 21c1.7-1.2 3.3 1.2 5 0s3.3 1.2 5 0 3.3 1.2 5 0 3.3 1.2 5 0"/></g></symbol>
+      <symbol id="w-abs" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M3.6 7a10 10 0 0 0 0 10M20.4 7a10 10 0 0 1 0 10"/></g><text x="12" y="14.3" fill="currentColor" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="6.4" text-anchor="middle">ABS</text></symbol>
+      <symbol id="w-frein" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M3.6 7a10 10 0 0 0 0 10M20.4 7a10 10 0 0 1 0 10M12 8.2v4.8"/></g><circle cx="12" cy="15.8" r="1.1" fill="currentColor"/></symbol>
       <symbol id="i-stars" viewBox="0 0 24 24"><g fill="#f2c230"><circle cx="12" cy="4" r="1.2"/><circle cx="16" cy="5.1" r="1.2"/><circle cx="18.9" cy="8" r="1.2"/><circle cx="20" cy="12" r="1.2"/><circle cx="18.9" cy="16" r="1.2"/><circle cx="16" cy="18.9" r="1.2"/><circle cx="12" cy="20" r="1.2"/><circle cx="8" cy="18.9" r="1.2"/><circle cx="5.1" cy="16" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="5.1" cy="8" r="1.2"/><circle cx="8" cy="5.1" r="1.2"/></g></symbol>
     </defs>
   </svg>

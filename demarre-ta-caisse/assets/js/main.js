@@ -30,6 +30,7 @@
   var ICONS = {
     eclair: '<svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg>',
     batterie: '<svg class="service__icon service__icon--battery" viewBox="0 0 240 160" aria-hidden="true"><use href="#battery"/></svg>',
+    moteur: '<svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#w-moteur"/></svg>',
     jauge: '<svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-6"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/><path d="M6.5 11.5 5 10.5M12 9V7.5M17.5 11.5l1.5-1"/></svg>',
     lieu: '<svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>'
   };
@@ -152,6 +153,27 @@
     };
     sList.addEventListener("scroll", function () { requestAnimationFrame(upd); }, { passive: true });
     upd();
+  }
+
+  /* ---------- Tableau de bord : test des voyants au contact ---------- */
+  var dash = $("#dash");
+  if (dash) {
+    var lights = $$(".light", dash), played = false;
+    var ignition = function () {
+      if (played) return; played = true;
+      if (reduce) { lights.forEach(function (l) { l.classList.toggle("is-on", l.classList.contains("light--hero")); }); return; }
+      lights.forEach(function (l, i) { setTimeout(function () { l.classList.add("is-on"); }, 250 + i * 110); });
+      // tout s'éteint sauf le voyant moteur, qui reste allumé
+      setTimeout(function () { lights.forEach(function (l) { if (!l.classList.contains("light--hero")) l.classList.remove("is-on"); }); dash.classList.add("is-checked"); }, 2300);
+    };
+    if ("IntersectionObserver" in window) {
+      var dio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { ignition(); dio.disconnect(); } }, { threshold: .45 });
+      dio.observe(dash);
+    } else ignition();
+    lights.forEach(function (l) {
+      l.addEventListener("pointerenter", function () { l.classList.add("is-hover"); });
+      l.addEventListener("pointerleave", function () { l.classList.remove("is-hover"); });
+    });
   }
 
   /* ---------- Bouton d'appel : étincelle + petite vibration (Android) ---------- */
