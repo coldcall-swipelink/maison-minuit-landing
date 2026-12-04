@@ -348,6 +348,7 @@ main, .nav { transition: transform 1.4s var(--ease), opacity 1.2s var(--ease), f
 .tabs button[aria-selected="true"] { background: linear-gradient(135deg, #d64a7d, var(--framboise)); color: #fff; box-shadow: 0 8px 18px -8px rgba(184,48,95,.7); }
 
 .menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(18px, 2.4vw, 28px); max-width: var(--max); margin: 0 auto; }
+.menu__note { max-width: var(--max); margin: 22px auto 0; text-align: center; font-size: .8rem; font-style: italic; color: var(--prune-doux); opacity: .8; }
 .dish {
   position: relative; display: flex; flex-direction: column; background: #fff; border-radius: var(--radius); overflow: hidden;
   box-shadow: var(--shadow); transition: transform .5s var(--ease), box-shadow .5s var(--ease), opacity .4s;
