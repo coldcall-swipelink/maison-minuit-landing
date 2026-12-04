@@ -453,7 +453,7 @@ main, .nav { transition: transform 1.4s var(--ease), opacity 1.2s var(--ease), f
 .hours__note { margin: 20px 0 0; font-size: .92rem; color: var(--prune-doux); font-style: italic; }
 .hours__note:empty { display: none; }
 .place__addr { font: 600 1.45rem/1.25 var(--f-serif); margin-bottom: .3em; }
-.place__hint { color: var(--prune-doux); font-size: .95rem; }
+.place__hint { color: var(--prune-doux); font-size: .95rem; margin-bottom: 22px; }
 .place__hint:empty { display: none; }
 .place__actions { margin: 18px 0 22px; }
 .map { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #fdeaf0, #fbd3df); }
@@ -564,7 +564,6 @@ main, .nav { transition: transform 1.4s var(--ease), opacity 1.2s var(--ease), f
   .dock__btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .5em; padding: .85em; border-radius: 99px; font-weight: 700; text-decoration: none; color: var(--framboise); }
   .dock__btn svg { width: 18px; height: 18px; }
   .dock__btn--rose { background: linear-gradient(135deg, #d64a7d, var(--framboise)); color: #fff; }
-  .footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

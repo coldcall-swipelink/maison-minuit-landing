@@ -50,11 +50,10 @@
   }
 
   /* ================================================================ NAV */
-  var nav = $("#nav"), dock = $("#dock");
+  var nav = $("#nav");
   var onScroll = function () {
     var y = window.scrollY;
     nav.classList.toggle("is-scrolled", y > 20);
-    if (dock) dock.classList.toggle("is-on", y > window.innerHeight * .6);
   };
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
@@ -215,14 +214,10 @@
   var A = C.adresse || {};
   var full = [A.rue, A.ville].filter(Boolean).join(", ") || "Boulogne-Billancourt";
   var mapsQuery = encodeURIComponent((A.rue ? full : "Boulogne-Billancourt 92100") + ", France");
-  var dirUrl = "https://www.google.com/maps/dir/?api=1&destination=" + mapsQuery;
   var addr = $("#address");
   if (addr) addr.innerHTML = A.rue ? esc(A.rue) + "<br>" + esc(A.ville) : esc(A.ville || "Boulogne-Billancourt");
   var hint = $("#address-hint"); if (hint) hint.textContent = A.precision || (A.rue ? "" : "Adresse exacte bientôt en ligne.");
-  $$("[data-directions]").forEach(function (a) {
-    if (!A.rue) return;   // sans adresse précise, on reste sur la section
-    a.href = dirUrl; a.target = "_blank"; a.rel = "noopener";
-  });
+
   var mapBtn = $("#map-load"), map = $("#map");
   if (mapBtn && map) {
     mapBtn.addEventListener("click", function () {

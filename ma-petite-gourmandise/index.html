@@ -132,9 +132,6 @@
       <a href="#maison">Fait maison</a>
       <a href="#ouverture">Horaires &amp; accès</a>
     </nav>
-    <a class="btn btn--rose btn--sm nav__cta" href="#ouverture" data-directions>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span>Itinéraire</span>
-    </a>
     <button class="nav__burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><i></i><i></i></button>
   </header>
 
@@ -300,11 +297,6 @@
           </div>
           <p class="place__addr" id="address"></p>
           <p class="place__hint" id="address-hint"></p>
-          <div class="place__actions">
-            <a class="btn btn--rose" id="directions" href="#" target="_blank" rel="noopener" data-directions>
-              Itinéraire <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
-          </div>
           <div class="map">
             <iframe id="map" title="Carte : emplacement de la borne" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
             <div class="map__consent" id="map-consent">
@@ -332,13 +324,6 @@
     <p class="footer__legal">© <span id="year"></span> Ma petite Gourmandise · <a href="mentions-legales.html">Mentions légales</a></p>
   </footer>
 
-  <!-- Barre d'action mobile -->
-  <div class="dock" id="dock">
-    <a class="dock__btn" href="#carte">La carte</a>
-    <a class="dock__btn dock__btn--rose" href="#ouverture" data-directions>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Itinéraire
-    </a>
-  </div>
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/icons.js"></script>
