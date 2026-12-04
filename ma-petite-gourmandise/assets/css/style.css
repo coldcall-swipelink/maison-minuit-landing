@@ -726,9 +726,13 @@ main, .nav { transition: transform 1.4s var(--ease), opacity 1.2s var(--ease), f
     display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px; border-radius: 26px;
     background: rgba(255,250,252,.82); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
     box-shadow: 0 18px 40px -14px rgba(156,35,80,.45), inset 0 0 0 1px rgba(255,255,255,.7), 0 0 0 1px rgba(228,111,151,.14);
-    transform: translateY(0); transition: transform .5s var(--ease), opacity .4s;
+    transform: translate3d(0,0,0); -webkit-backface-visibility: hidden; backface-visibility: hidden; will-change: transform;
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .35s;
   }
-  .intro-on .tabbar { transform: translateY(140%); opacity: 0; }
+  .intro-on .tabbar { transform: translate3d(0, calc(100% + 40px), 0); opacity: 0; pointer-events: none; }
+  /* se range quand on descend (comme la barre de Safari), revient dès qu'on remonte */
+  .tabbar.is-tucked { transform: translate3d(0, calc(100% + 30px + env(safe-area-inset-bottom)), 0); }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .tabbar { background: rgba(255,250,252,.97); } }
   .tabbar a {
     position: relative; z-index: 1; display: grid; justify-items: center; gap: 3px; padding: 8px 2px 7px; border-radius: 20px;
     text-decoration: none; color: var(--prune-doux); font-size: .68rem; font-weight: 700; letter-spacing: .01em;

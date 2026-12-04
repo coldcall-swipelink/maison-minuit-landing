@@ -286,6 +286,19 @@
       tabbar.style.setProperty("--on", idx < 0 ? 0 : 1);
     };
     tabLinks.forEach(function (a) { a.addEventListener("click", function () { buzz(6); setTab(a.getAttribute("data-tab")); }); });
+    // se cache en descendant, réapparaît en remontant, en haut et en bas de page
+    var lastY = window.scrollY, travel = 0, barTick = null, lockUntil = 0;
+    var tuck = function (on) { tabbar.classList.toggle("is-tucked", on); };
+    var onBar = function () {
+      barTick = null;
+      var y = Math.max(0, window.scrollY), dy = y - lastY; lastY = y;
+      var nearEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 80;
+      if (!phone.matches || y < 120 || nearEnd || Date.now() < lockUntil) { travel = 0; tuck(false); return; }
+      travel = (dy > 0) === (travel > 0) ? travel + dy : dy;
+      if (travel > 60) tuck(true); else if (travel < -40) tuck(false);
+    };
+    window.addEventListener("scroll", function () { if (!barTick) barTick = requestAnimationFrame(onBar); }, { passive: true });
+    tabLinks.forEach(function (a) { a.addEventListener("click", function () { lockUntil = Date.now() + 1200; tuck(false); }); });
     if ("IntersectionObserver" in window) {
       var tabSpy = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) { if (en.isIntersecting) setTab(en.target.id); });
