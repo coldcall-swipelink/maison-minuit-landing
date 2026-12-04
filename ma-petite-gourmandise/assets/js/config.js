@@ -47,7 +47,6 @@ window.MPG = {
                  Photos actuelles : banque d'images libre Pexels (licence
                  gratuite, usage commercial autorisé). À remplacer par vos
                  propres photos dès que possible.
-     credit    : lien de la photo d'origine (affiché dans les mentions légales)
      prix      : ex. "4,50 €" (laisser "" pour masquer)
      badge     : petite étiquette, ex. "Best-seller" ("" pour masquer)   */
   produits: [
@@ -59,8 +58,6 @@ window.MPG = {
       image: "assets/img/p-cheesecake.webp", credit: "https://www.pexels.com/photo/delicious-cherry-cheesecake-slice-on-plate-38495630/",
       prix: "", badge: "",
       texte: "Base biscuitée croustillante, crème fondante et touche fruitée." },
-    { nom: "Sushi cheese", categorie: "sucre", icone: "sushi", prix: "", badge: "Coup de cœur",
-      texte: "Le cheesecake roulé façon sushi : à picorer, à partager… ou pas." },
     { nom: "Trompe-l’œil", categorie: "sucre", icone: "trompe",
       image: "assets/img/p-trompe-loeil.webp", credit: "https://www.pexels.com/photo/assorted-artistic-pastries-on-display-34222008/",
       prix: "", badge: "",
@@ -88,7 +85,7 @@ window.MPG = {
   ],
 
   /* --- Bandeau défilant ------------------------------------------------ */
-  bandeau: ["Tiramisu", "Cheesecake", "Sushi cheese", "Trompe-l’œil", "Cookie", "Bagels", "Salade de pâtes", "Fait maison", "Boulogne-Billancourt"],
+  bandeau: ["Tiramisu", "Cheesecake", "Trompe-l’œil", "Cookie", "Bagels", "Salade de pâtes", "Fait maison", "Boulogne-Billancourt"],
 
   /* --- Paiement (affiché dans « Comment ça marche ») ------------------- */
   paiement: "Carte bancaire et sans contact",

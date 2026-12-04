@@ -43,10 +43,6 @@
     <h2>Propriété intellectuelle</h2>
     <p>Le nom, le logo et les visuels Ma petite Gourmandise sont la propriété de l’éditeur du site. Toute reproduction sans autorisation est interdite.</p>
 
-    <h2>Crédits photos</h2>
-    <p>Photos d’illustration issues de <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> (licence Pexels : utilisation gratuite, y compris commerciale). Les produits vendus peuvent différer des photos.</p>
-    <ul id="credits" style="padding-left:1.2em;list-style:disc;color:var(--prune-doux)"></ul>
-
     <h2>Polices de caractères</h2>
     <p>Great Vibes, Cormorant Garamond et Quicksand, sous licence SIL Open Font License, hébergées sur ce site.</p>
 
@@ -66,9 +62,6 @@
       ];
       document.getElementById("editeur").innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + v(r[1]) + "</dd>"; }).join("");
       document.getElementById("hebergeur").innerHTML = v(L.hebergeur);
-      document.getElementById("credits").innerHTML = (M.produits || []).filter(function (p) { return p.credit; }).map(function (p) {
-        return '<li>' + esc(p.nom) + ' — <a href="' + esc(p.credit) + '" target="_blank" rel="noopener">voir la photo sur Pexels</a></li>';
-      }).join("");
     })();
   </script>
 </body>
