@@ -16,7 +16,7 @@ window.DTC = {
   /* --- Services -------------------------------------------------------
      prix : affiché en étiquette sur la carte (laisser "" pour masquer).  */
   services: [
-    { icone: "eclair",   titre: "Redémarrage au booster", prix: "30 €",
+    { icone: "eclair",   titre: "Redémarrage au booster", prix: "29,99 €",
       texte: "Batterie à plat ? On redémarre votre véhicule avec un booster professionnel, là où il est garé." },
     { icone: "batterie", titre: "Changement de batterie", prix: "Sur devis",
       texte: "Batterie en fin de vie : on la remplace sur place par une batterie neuve adaptée à votre véhicule." },
@@ -39,10 +39,10 @@ window.DTC = {
   },
 
   /* --- Phrases des bandes de chantier défilantes ---------------------- */
-  bande: ["Dépannage batterie", "Redémarrage au booster 30 €", "Diagnostic auto 29,99 €", "Changement de batterie sur devis", "Région parisienne", "On vient à vous"],
+  bande: ["Dépannage batterie", "Redémarrage au booster 29,99 €", "Diagnostic auto 29,99 €", "Changement de batterie sur devis", "Région parisienne", "On vient à vous"],
 
   /* --- Tarif mis en avant dans l'accueil ----------------------------- */
-  tarifPhare: { prix: "30 €", libelle: "le redémarrage au booster" },
+  tarifPhare: { prix: "29,99 €", libelle: "le redémarrage au booster" },
 
   /* --- Zone d'intervention -------------------------------------------- */
   zones: [
