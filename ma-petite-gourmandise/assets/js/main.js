@@ -213,6 +213,17 @@
       }).join("");
     }
   }
+  // pastilles L M M J V S D (aujourd'hui en framboise, jours fermés grisés)
+  var hoursCard = $(".hours");
+  if (hoursCard) {
+    var t = parisNow().day, letters = ["D", "L", "M", "M", "J", "V", "S"];
+    var chips = ORDER.map(function (d) {
+      var cls = !slots(d).length ? "is-off" : d === t ? "is-today" : "";
+      return '<li class="' + cls + '" title="' + DAYS[d] + '">' + letters[d] + "</li>";
+    }).join("");
+    var note = $("#reassort");
+    note.insertAdjacentHTML("beforebegin", '<ul class="days" aria-label="Jours d’ouverture">' + chips + "</ul>");
+  }
   var rs = $("#reassort"); if (rs) rs.textContent = C.reassort || "";
   var pay = $("[data-paiement]"); if (pay && C.paiement) pay.textContent = C.paiement + ".";
 
