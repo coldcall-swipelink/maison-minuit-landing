@@ -342,6 +342,8 @@
     var v = cfg.introVideo, portrait = window.innerHeight > window.innerWidth;
     var src = typeof v === "string" ? v : (portrait ? (v.portrait || v.paysage) : (v.paysage || v.portrait));
     var poster = typeof v === "object" ? (portrait ? v.posterPortrait : v.posterPaysage) : "";
+    // MP4 (H.264) si le navigateur le lit, sinon la version WebM (VP9) du même film
+    if (/\.mp4$/.test(src) && !video.canPlayType('video/mp4; codecs="avc1.640029"') && video.canPlayType('video/webm; codecs="vp9"')) src = src.replace(/\.mp4$/, ".webm");
     root.classList.add("is-video");
     video.hidden = false;
     video.loop = false;
