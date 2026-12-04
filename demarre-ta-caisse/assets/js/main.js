@@ -42,14 +42,64 @@
     }).join("");
   }
 
-  /* ---------- Zones ---------- */
+  /* ---------- Zones : radar + plaques d'immatriculation ---------- */
+  // secteurs (relèvement en degrés depuis le nord, sens horaire) : disposition géographique réelle
+  var SECTORS = {
+    "75": { r: [0, 56] },
+    "93": { r: [64, 118], a: [315, 455] }, "94": { r: [64, 118], a: [95, 215] }, "92": { r: [64, 118], a: [215, 315] },
+    "95": { r: [126, 188], a: [290, 410] }, "77": { r: [126, 188], a: [50, 165] },
+    "91": { r: [126, 188], a: [165, 230] }, "78": { r: [126, 188], a: [230, 290] }
+  };
+  function pt(r, a) { var t = a * Math.PI / 180; return (r * Math.sin(t)).toFixed(2) + " " + (-r * Math.cos(t)).toFixed(2); }
+  function arc(r1, r2, a1, a2) {
+    a1 += 1.6; a2 -= 1.6;
+    var big = a2 - a1 > 180 ? 1 : 0;
+    return "M" + pt(r2, a1) + " A" + r2 + " " + r2 + " 0 " + big + " 1 " + pt(r2, a2) + " L" + pt(r1, a2) + " A" + r1 + " " + r1 + " 0 " + big + " 0 " + pt(r1, a1) + "Z";
+  }
+  var map = $("#radar-map");
+  var zones = Array.isArray(C.zones) ? C.zones : [];
+  if (map) {
+    var svg = "";
+    // grille du radar
+    [56, 118, 188].forEach(function (r) { svg += '<circle class="radar__grid" r="' + r + '"/>'; });
+    for (var k = 0; k < 12; k++) svg += '<path class="radar__tick" d="M' + pt(192, k * 30) + " L" + pt(198, k * 30) + '"/>';
+    svg += '<path class="radar__axis" d="M0 -196V196M-196 0H196"/>';
+    zones.forEach(function (z) {
+      var S = SECTORS[z.code]; if (!S) return;
+      if (!S.a) {
+        svg += '<g class="sector sector--paris" data-code="' + esc(z.code) + '"><circle r="' + S.r[1] + '"/>' +
+          '<text class="sector__num" y="-4">' + esc(z.code) + '</text><text class="sector__name" y="16">' + esc(z.nom) + "</text></g>";
+        return;
+      }
+      var mid = (S.a[0] + S.a[1]) / 2, rm = (S.r[0] + S.r[1]) / 2;
+      var p = pt(rm, mid).split(" ");
+      svg += '<g class="sector" data-code="' + esc(z.code) + '"><path d="' + arc(S.r[0], S.r[1], S.a[0], S.a[1]) + '"/>' +
+        '<text class="sector__num" x="' + p[0] + '" y="' + (+p[1] + 7).toFixed(1) + '">' + esc(z.code) + "</text></g>";
+    });
+    // Paris : point qui pulse
+    svg += '<circle class="radar__ping" r="7"/><circle class="radar__dot" r="4"/>';
+    map.innerHTML = svg;
+  }
   var zl = $("#zones-list");
-  if (zl && Array.isArray(C.zones)) {
-    // plaques d'immatriculation : bandeau européen « F » à gauche, numéro du département à droite
-    zl.innerHTML = C.zones.map(function (z) {
-      return '<li class="plate reveal"><span class="plate__eu" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-stars"/></svg>F</span>' +
-        '<span class="plate__name">' + esc(z.nom) + '</span><span class="plate__dep"><span class="sr-only">Département </span>' + esc(z.code) + "</span></li>";
+  if (zl) {
+    zl.innerHTML = zones.map(function (z, i) {
+      var tilt = ((i * 37) % 7 - 3) * 0.45;   // légère inclinaison différente pour chaque plaque
+      return '<li class="plate reveal" data-code="' + esc(z.code) + '" tabindex="0" style="--tilt:' + tilt.toFixed(2) + 'deg">' +
+        '<span class="plate__eu" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-stars"/></svg>F</span>' +
+        '<span class="plate__name">' + esc(z.nom) + "</span>" +
+        '<span class="plate__dep"><span class="sr-only">Département </span>' + esc(z.code) + "</span></li>";
     }).join("");
+    // survol / toucher d'une plaque ↔ secteur du radar
+    var light = function (code, on) {
+      $$('[data-code="' + code + '"]').forEach(function (el) { el.classList.toggle("is-lit", on); });
+    };
+    $$("[data-code]").forEach(function (el) {
+      var c = el.getAttribute("data-code");
+      el.addEventListener("pointerenter", function () { light(c, true); });
+      el.addEventListener("pointerleave", function () { light(c, false); });
+      el.addEventListener("focus", function () { light(c, true); });
+      el.addEventListener("blur", function () { light(c, false); });
+    });
   }
 
   /* ---------- Bandes de chantier défilantes ---------- */
@@ -68,12 +118,49 @@
 
   /* ---------- Bandeau + barre d'appel mobile ---------- */
   var nav = $("#nav"), bar = $(".callbar"), hero = $(".hero");
+  var rootEl = document.documentElement, stepsEl = $(".steps"), ticking = false;
   function onScroll() {
-    nav.classList.toggle("is-scrolled", window.scrollY > 40);
-    if (bar) bar.classList.toggle("is-visible", document.documentElement.classList.contains("intro-done") && window.scrollY > hero.offsetHeight * 0.6);
+    ticking = false;
+    var y = window.scrollY, vh = window.innerHeight;
+    nav.classList.toggle("is-scrolled", y > 40);
+    if (bar) bar.classList.toggle("is-visible", rootEl.classList.contains("intro-done") && y > hero.offsetHeight * 0.6);
+    // niveau de charge : 0 → 100 % au fil de la page
+    var max = Math.max(1, rootEl.scrollHeight - vh);
+    rootEl.style.setProperty("--charge", Math.min(1, y / max).toFixed(4));
+    rootEl.classList.toggle("is-charged", y / max > 0.985);
+    // le marquage des étapes se peint pendant le défilement
+    if (stepsEl) {
+      var r = stepsEl.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height * 0.9)));
+      stepsEl.style.setProperty("--paint", p.toFixed(3));
+    }
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener("resize", onScroll);
   onScroll();
+
+  /* ---------- Services en carrousel sur téléphone : points indicateurs ---------- */
+  var sList = $("#services-list"), sDots = $("#services-dots");
+  if (sList && sDots) {
+    var cards = $$(".service", sList);
+    sDots.innerHTML = cards.map(function () { return "<span></span>"; }).join("");
+    var dots = $$("span", sDots);
+    var upd = function () {
+      var w = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
+      var i = Math.max(0, Math.min(cards.length - 1, Math.round(sList.scrollLeft / w)));
+      dots.forEach(function (d, j) { d.classList.toggle("is-active", i === j); });
+    };
+    sList.addEventListener("scroll", function () { requestAnimationFrame(upd); }, { passive: true });
+    upd();
+  }
+
+  /* ---------- Bouton d'appel : étincelle + petite vibration (Android) ---------- */
+  $$("[data-call]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      a.classList.remove("is-zap"); void a.offsetWidth; a.classList.add("is-zap");
+      if (navigator.vibrate) { try { navigator.vibrate([14, 40, 22]); } catch (e) {} }
+    });
+  });
 
   /* ---------- Défilement fluide vers les ancres ---------- */
   function easeIO(t) { return t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }

@@ -35,12 +35,14 @@
   </div>
 
   <div class="grain" aria-hidden="true"></div>
+  <div class="charge-bar" aria-hidden="true"><i></i></div>
   <a class="skip" href="#services">Aller au contenu</a>
 
   <!-- ============================== NAV ============================== -->
   <header class="nav" id="nav">
     <a class="nav__brand" href="#top" aria-label="Démarre Ta Caisse, retour en haut">
-      <svg viewBox="0 0 240 160" aria-hidden="true"><use href="#battery"/></svg>
+      <!-- la batterie se charge pendant que l'on fait défiler la page -->
+      <svg class="nav__battery" viewBox="0 0 240 160" aria-hidden="true"><rect class="nav__charge" x="36" y="51" width="168" height="78" rx="7"/><use href="#battery"/></svg>
       <span>Démarre ta caisse</span>
     </a>
     <nav class="nav__links" aria-label="Navigation principale">
@@ -58,6 +60,7 @@
     <!-- ============================== HERO : l'enseigne sur le mur de béton ============================== -->
     <section class="hero" id="top">
       <div class="hero__spot" aria-hidden="true"></div>
+      <div class="hero__sweep" aria-hidden="true"></div>
       <h1 class="sign" aria-label="Démarre ta caisse — Dépannage batterie, région parisienne">
         <svg class="sign__battery" viewBox="0 0 240 160" aria-hidden="true"><use href="#battery"/></svg>
         <span class="sign__name" aria-hidden="true">Démarre</span>
@@ -89,6 +92,7 @@
         <h2 class="glow-title">On redémarre tout</h2>
       </header>
       <ul class="services" id="services-list" data-stagger></ul>
+      <div class="swipe-dots" id="services-dots" aria-hidden="true"></div>
     </section>
 
     <!-- ============================== ÉTAPES : marquage au sol ============================== -->
@@ -122,8 +126,21 @@
         <p class="stencil-label">// Zone d’intervention</p>
         <h2 class="glow-title">Toute la région parisienne</h2>
       </header>
-      <ul class="plates reveal" id="zones-list" data-stagger></ul>
-      <p class="zones__note reveal">Vous êtes juste à côté&nbsp;? Appelez quand même, on vous dit tout de suite.</p>
+      <div class="zone">
+        <!-- radar : Paris au centre, petite couronne puis grande couronne (positions géographiques) -->
+        <figure class="radar reveal" aria-hidden="true">
+          <div class="radar__dish">
+            <svg class="radar__map" id="radar-map" viewBox="-200 -200 400 400"></svg>
+            <div class="radar__sweep"></div>
+          </div>
+          <figcaption class="radar__legend"><span>Petite couronne</span><span>Grande couronne</span></figcaption>
+        </figure>
+        <div class="zone__side">
+          <!-- plaques d'immatriculation vissées au mur -->
+          <ul class="plates" id="zones-list" data-stagger aria-label="Départements couverts"></ul>
+          <p class="zones__note reveal">Vous êtes juste à côté&nbsp;? Appelez quand même, on vous dit tout de suite.</p>
+        </div>
+      </div>
     </section>
 
     <div class="tape-wrap" aria-hidden="true"><div class="tape tape--reverse"><div class="tape__track" id="tape-2"></div></div></div>

@@ -34,6 +34,8 @@ window.DTC = {
     portrait: "assets/video/intro-portrait.mp4",
     posterPaysage: "assets/video/intro-paysage.jpg",
     posterPortrait: "assets/video/intro-portrait.jpg",
+    stillPaysage: "assets/video/intro-paysage-still.jpg",
+    stillPortrait: "assets/video/intro-portrait-still.jpg",
   },
 
   /* --- Phrases des bandes de chantier défilantes ---------------------- */

@@ -449,29 +449,112 @@ html.js.intro-done .hero__cta { animation: rise 1.2s var(--ease) 1.7s backwards;
 }
 
 /* =====================================================================
-   ZONE — plaques d'immatriculation (bandeau bleu, numéro du département)
+   ZONE — radar d'intervention + plaques d'immatriculation au mur
    ===================================================================== */
+.zone {
+  max-width: var(--wrap); margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 80px); align-items: center;
+}
+/* --- radar --- */
+.radar { margin: 0; min-width: 0; padding: 22px; }   /* place pour le cerclage du radar */
+.zone__side { min-width: 0; }
+.radar__dish {
+  position: relative; width: min(100%, 500px); aspect-ratio: 1; margin: 0 auto; border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(242, 183, 5, .07), transparent 62%),
+    radial-gradient(circle at 35% 30%, #2b2521, #141110 72%);
+  box-shadow:
+    0 0 0 10px #221d1a, 0 0 0 11px rgba(255, 255, 255, .06), 0 0 0 22px #171311,
+    inset 0 0 60px rgba(0, 0, 0, .8), 0 40px 70px -20px rgba(0, 0, 0, .8);
+  overflow: hidden;
+}
+.radar__map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.radar__grid { fill: none; stroke: rgba(242, 183, 5, .14); stroke-width: 1; }
+.radar__tick { stroke: rgba(242, 183, 5, .45); stroke-width: 2; }
+.radar__axis { stroke: rgba(242, 183, 5, .08); stroke-width: 1; stroke-dasharray: 3 5; }
+.sector path, .sector circle {
+  fill: rgba(242, 183, 5, .07); stroke: rgba(242, 183, 5, .5); stroke-width: 1.2;
+  transition: fill .45s var(--ease), stroke .45s var(--ease), filter .45s var(--ease);
+}
+.sector--paris circle { fill: rgba(242, 183, 5, .14); }
+.sector__num { font-family: var(--f-stencil); font-weight: 800; font-size: 22px; fill: var(--jaune); text-anchor: middle; letter-spacing: .02em; transition: fill .45s; }
+.sector--paris .sector__num { font-size: 30px; }
+.sector__name { font-family: var(--f-cond); font-weight: 700; font-size: 11px; letter-spacing: .18em; fill: var(--beige); text-anchor: middle; text-transform: uppercase; }
+.sector.is-lit path, .sector.is-lit circle { fill: rgba(242, 183, 5, .42); stroke: var(--jaune-clair); filter: drop-shadow(0 0 10px rgba(242, 183, 5, .55)); }
+.sector.is-lit .sector__num { fill: #fff3c4; }
+.radar__dot { fill: #fff3c4; }
+.radar__ping { fill: none; stroke: var(--jaune-clair); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.4s var(--ease) infinite; }
+@keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(7); opacity: 0; } }
+/* faisceau qui balaie */
+.radar__sweep {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 0deg, rgba(255, 205, 60, .34) 0deg, rgba(255, 205, 60, .1) 28deg, transparent 70deg, transparent 360deg);
+  mix-blend-mode: screen;
+  animation: sweep 5.5s linear infinite;
+}
+.radar__sweep::after { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 50%; margin-left: -1px; background: linear-gradient(rgba(255, 220, 120, .9), rgba(255, 220, 120, .1)); }
+@keyframes sweep { to { transform: rotate(360deg); } }
+.radar__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 30px; font-family: var(--f-cond); font-weight: 600; font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--beige-doux); }
+.radar__legend span::before { content: ""; display: inline-block; width: 22px; height: 8px; margin-right: 8px; vertical-align: middle; border: 1.2px solid rgba(242, 183, 5, .6); background: rgba(242, 183, 5, .1); border-radius: 2px; }
+
+/* --- plaques vissées au mur --- */
 .plates {
-  list-style: none; margin: 0 auto; padding: 0; max-width: 980px;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px;
 }
 .plate {
-  display: flex; align-items: stretch; height: 52px; min-width: 0;
-  background: linear-gradient(180deg, #fbfaf6, #e9e6de);
-  border-radius: 5px; overflow: hidden;
-  box-shadow: inset 0 0 0 2px #1a1a1a, 0 10px 18px rgba(0, 0, 0, .35);
-  font-family: var(--f-cond); font-weight: 700; text-transform: uppercase; color: #141414;
+  --tilt: 0deg;
+  position: relative; display: flex; align-items: stretch; min-width: 0;
+  aspect-ratio: 52 / 11; max-height: 58px;
+  border-radius: 6px; cursor: default; outline: none;
+  /* plaque blanche réfléchissante, bord embouti, 2 vis */
+  background:
+    radial-gradient(circle at 50% 50%, #b9b9b3 0 1.6px, #8a8a85 2px 2.6px, transparent 3px) 18.5% 16% / 9px 9px no-repeat,
+    radial-gradient(circle at 50% 50%, #b9b9b3 0 1.6px, #8a8a85 2px 2.6px, transparent 3px) 81.5% 16% / 9px 9px no-repeat,
+    linear-gradient(170deg, #ffffff 0%, #f1efe9 45%, #dedad0 100%);
+  box-shadow:
+    inset 0 0 0 2px #1b1b1b, inset 0 0 0 4px #f4f2ec, inset 0 0 0 5px rgba(0, 0, 0, .25),
+    0 1px 0 rgba(255, 255, 255, .4), 0 14px 18px -6px rgba(0, 0, 0, .55), 0 3px 6px rgba(0, 0, 0, .35);
+  transform: rotate(var(--tilt));
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
 }
+/* reflet sur la plaque */
+.plate::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .55) 48%, transparent 58%); opacity: .5; }
 .plate__eu, .plate__dep {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; width: 34px; flex: none;
-  background: var(--bleu-plaque); color: #fff; margin: 2px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; width: 12%;
+  margin: 5px; color: #fff; background: linear-gradient(180deg, #2a4fb8, #1b3a8f);
+  font-family: var(--f-cond); font-weight: 700;
 }
-.plate__eu { border-radius: 3px 0 0 3px; margin-right: 0; font-size: .82rem; line-height: 1; gap: 2px; }
-.plate__eu svg { width: 18px; height: 18px; }
-.plate__dep { border-radius: 0 3px 3px 0; margin-left: 0; font-size: 1.05rem; }
-.plate__name { display: flex; align-items: center; padding: 0 16px; font-size: 1.35rem; letter-spacing: .06em; white-space: nowrap; }
-.zones__note { margin-top: 30px; text-align: center; color: var(--beige-doux); text-wrap: balance; }
-@media (max-width: 420px) { .plate__name { font-size: 1.1rem; padding: 0 12px; } .plate { height: 46px; } }
+.plate__eu { margin-right: 0; border-radius: 3px 0 0 3px; font-size: clamp(.7rem, 1vw, .85rem); line-height: 1; gap: 2px; }
+.plate__eu svg { width: 62%; max-width: 20px; height: auto; }
+.plate__dep { margin-left: 0; border-radius: 0 3px 3px 0; font-size: clamp(.85rem, 1.3vw, 1.1rem); }
+.plate__name {
+  flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 0 6px;
+  font-family: var(--f-cond); font-weight: 700; font-size: clamp(1rem, 1.7vw, 1.35rem); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+  color: #121212; text-shadow: 0 1px 0 rgba(255, 255, 255, .8), 0 -1px 0 rgba(0, 0, 0, .15);   /* lettres embouties */
+  overflow: hidden; text-overflow: ellipsis;
+}
+.plate.is-lit, .plate:focus-visible { transform: rotate(0deg) translateY(-4px) scale(1.03); box-shadow: inset 0 0 0 2px #1b1b1b, inset 0 0 0 4px #f4f2ec, inset 0 0 0 5px rgba(0, 0, 0, .25), 0 0 0 3px var(--jaune), 0 22px 26px -8px rgba(0, 0, 0, .6); }
+.zones__note { margin-top: 28px; color: var(--beige-doux); text-wrap: balance; }
+
+@media (max-width: 900px) {
+  .zone { grid-template-columns: 1fr; }
+  .radar__dish { width: min(100%, 420px); }
+  .zones__note { text-align: center; }
+}
+@media (max-width: 520px) {
+  .radar__legend span { white-space: nowrap; }
+  .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+  .plate { max-height: 44px; border-radius: 4px; }
+  .plate__eu, .plate__dep { margin: 3px; font-size: .78rem; }
+  .plate__eu { margin-right: 0; }
+  .plate__dep { margin-left: 0; }
+  .plate__eu svg { width: 70%; }
+  .plate__name { font-size: clamp(.72rem, 3.3vw, .95rem); letter-spacing: .02em; padding: 0 3px; }
+  .radar__legend { gap: 14px; font-size: .9rem; }
+}
+@media (max-width: 380px) { .plates { grid-template-columns: 1fr; max-width: 300px; margin: 0 auto; } .plate { max-height: 54px !important; } .plate__name { font-size: 1.05rem !important; } }
+@media (prefers-reduced-motion: reduce) { .radar__sweep, .radar__ping { animation: none !important; } }
 
 /* =====================================================================
    CONTACT — panneau encadré de bandes de chantier
@@ -574,6 +657,76 @@ html.js .reveal.is-in { opacity: 1; translate: 0 0; }
   .hero__hours { grid-column: 2; }
   .intro__line { top: 14%; }
   .intro__bars i { height: 8vh; }
+}
+
+/* =====================================================================
+   EFFETS TÉLÉPHONE (et ordinateur)
+   ===================================================================== */
+/* image de repli de l'ouverture */
+.intro__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 70%; }
+.intro.is-run .intro__still { animation: stillDive 5.2s cubic-bezier(.5, 0, .2, 1) both; }
+@keyframes stillDive { from { transform: scale(1.02); } to { transform: scale(1.22); } }
+
+/* batterie du menu qui se charge au défilement + barre de charge */
+.nav__charge { fill: var(--jaune); transform-box: fill-box; transform-origin: left center; transform: scaleX(var(--charge, 0)); opacity: .9; }
+html.is-charged .nav__charge { animation: full 1.2s ease-in-out infinite alternate; }
+@keyframes full { from { opacity: .7; } to { opacity: 1; } }
+.charge-bar { position: fixed; z-index: 60; left: 0; right: 0; top: 0; height: 3px; pointer-events: none; }
+.charge-bar i {
+  display: block; height: 100%; transform-origin: left; transform: scaleX(var(--charge, 0));
+  background: linear-gradient(90deg, var(--jaune), var(--jaune-clair));
+  box-shadow: 0 0 10px rgba(255, 205, 60, .8);
+}
+html.js:not(.intro-done) .charge-bar { opacity: 0; }
+
+/* phares qui balaient le mur, régulièrement */
+.hero__sweep { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.hero__sweep::before {
+  content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 55%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 226, 170, .05) 30%, rgba(255, 236, 200, .16) 50%, rgba(255, 226, 170, .05) 70%, transparent 100%);
+  transform: translateX(-120%) skewX(-12deg);
+}
+html.js.intro-done .hero__sweep::before { animation: headlights 10s cubic-bezier(.45, 0, .25, 1) 2.6s infinite; }
+@keyframes headlights { 0% { transform: translateX(-120%) skewX(-12deg); } 26%, 100% { transform: translateX(260%) skewX(-12deg); } }
+
+/* marquage des étapes peint au fil du défilement */
+.steps::before { clip-path: inset(0 calc((1 - var(--paint, 1)) * 100%) 0 0); }
+@media (max-width: 760px) { .steps::before { clip-path: inset(0 0 calc((1 - var(--paint, 1)) * 100%) 0); } }
+
+/* étincelle au toucher du bouton d'appel */
+.btn.is-zap, .callbar.is-zap { animation: zap .5s ease-out; }
+@keyframes zap { 0% { filter: brightness(1.6) drop-shadow(0 0 14px #ffd84a); } 100% { filter: none; } }
+.swipe-dots { display: none; }
+
+@media (max-width: 760px) {
+  /* barre d'appel : reflet qui passe régulièrement */
+  .callbar { overflow: hidden; }
+  .callbar::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent);
+    transform: translateX(-120%); animation: callShine 4.5s ease-in-out 1s infinite;
+  }
+  @keyframes callShine { 0% { transform: translateX(-120%); } 30%, 100% { transform: translateX(320%); } }
+  .charge-bar { top: env(safe-area-inset-top, 0px); }
+}
+
+@media (max-width: 560px) {
+  /* services : carrousel à glisser, cartes plein écran */
+  #services { padding-inline: 0; }
+  #services .heading { padding-inline: var(--gutter); }
+  .services {
+    display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    padding: 6px var(--gutter) 26px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .services::-webkit-scrollbar { display: none; }
+  .service { flex: 0 0 84%; scroll-snap-align: start; min-height: 300px; }
+  html.js .services .reveal { opacity: 1; translate: none; }
+  .swipe-dots { display: flex; justify-content: center; gap: 10px; }
+  .swipe-dots span { width: 8px; height: 8px; background: rgba(242, 183, 5, .3); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); transition: width .5s var(--ease), background-color .5s; }
+  .swipe-dots span.is-active { width: 28px; background: var(--jaune); }
+  /* retour tactile sur les cartes et plaques */
+  .service:active, .plate:active { transform: scale(.98); }
 }
 
 @media (prefers-reduced-motion: reduce) {

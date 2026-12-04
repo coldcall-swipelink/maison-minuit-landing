@@ -330,16 +330,27 @@
 
   /* Mode vidéo : plan de drone réel (config.js → introVideo). Repli automatique sur la scène dessinée. */
   var cfg = window.DTC || {}, video = root.querySelector(".intro__video");
+  var portrait = window.innerHeight > window.innerWidth;
   if (cfg.introVideo && video) {
     var started = false;
+    // Repli (iPhone en mode économie d'énergie, réseau très lent…) : une image fixe du film,
+    // poussée lentement en plongée, avec la même séquence de texte et d'éclair.
     var fallback = function () {
       if (started) return;
       started = true;
-      root.classList.remove("is-video"); video.hidden = true; video.removeAttribute("src");
-      startCanvas();
+      video.hidden = true; video.removeAttribute("src");
+      var still = typeof cfg.introVideo === "object" ? (portrait ? cfg.introVideo.stillPortrait : cfg.introVideo.stillPaysage) : "";
+      if (still) {
+        var img = new Image();
+        img.className = "intro__still"; img.alt = ""; img.decoding = "async";
+        img.onload = function () { run(); setTimeout(finish, 4700); };
+        img.onerror = function () { img.remove(); root.classList.remove("is-video"); startCanvas(); };
+        img.src = still;
+        video.parentNode.insertBefore(img, video);
+      } else { root.classList.remove("is-video"); startCanvas(); }
     };
     // version paysage ou verticale selon l'écran
-    var v = cfg.introVideo, portrait = window.innerHeight > window.innerWidth;
+    var v = cfg.introVideo;
     var src = typeof v === "string" ? v : (portrait ? (v.portrait || v.paysage) : (v.paysage || v.portrait));
     var poster = typeof v === "object" ? (portrait ? v.posterPortrait : v.posterPaysage) : "";
     // MP4 (H.264) si le navigateur le lit, sinon la version WebM (VP9) du même film
