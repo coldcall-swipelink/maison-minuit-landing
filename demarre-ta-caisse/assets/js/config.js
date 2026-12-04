@@ -20,7 +20,7 @@ window.DTC = {
       texte: "Batterie à plat ? On redémarre votre véhicule avec un booster professionnel, là où il est garé." },
     { icone: "batterie", titre: "Changement de batterie", prix: "Sur devis",
       texte: "Batterie en fin de vie : on la remplace sur place par une batterie neuve adaptée à votre véhicule." },
-    { icone: "moteur",   titre: "Diagnostic auto",
+    { icone: "moteur",   titre: "Diagnostic auto", prix: "29,99 €",
       texte: "Voyant moteur allumé ? On branche la valise sur la prise OBD, on lit les codes défaut et on teste batterie, démarreur et alternateur." },
     { icone: "lieu",     titre: "Partout où vous êtes",
       texte: "Domicile, parking, bureau, parking souterrain : on intervient directement sur place." },
@@ -39,7 +39,7 @@ window.DTC = {
   },
 
   /* --- Phrases des bandes de chantier défilantes ---------------------- */
-  bande: ["Dépannage batterie", "Redémarrage au booster 30 €", "Diagnostic voyant moteur", "Changement de batterie sur devis", "Région parisienne", "On vient à vous"],
+  bande: ["Dépannage batterie", "Redémarrage au booster 30 €", "Diagnostic auto 29,99 €", "Changement de batterie sur devis", "Région parisienne", "On vient à vous"],
 
   /* --- Tarif mis en avant dans l'accueil ----------------------------- */
   tarifPhare: { prix: "30 €", libelle: "le redémarrage au booster" },
