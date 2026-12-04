@@ -319,9 +319,42 @@
     requestAnimationFrame(frame);
   }
 
-  layout();
-  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layout, 120); });
-  requestAnimationFrame(frame);
+  /* Les animations de texte, d'éclair et de bandes démarrent avec la scène */
+  function run() { root.classList.remove("is-run"); void root.offsetWidth; root.classList.add("is-run"); }
+  function startCanvas() {
+    layout();
+    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layout, 120); });
+    run();
+    requestAnimationFrame(frame);
+  }
+
+  /* Mode vidéo : plan de drone réel (config.js → introVideo). Repli automatique sur la scène dessinée. */
+  var cfg = window.DTC || {}, video = root.querySelector(".intro__video");
+  if (cfg.introVideo && video) {
+    var started = false;
+    var fallback = function () {
+      if (started) return;
+      started = true;
+      root.classList.remove("is-video"); video.hidden = true; video.removeAttribute("src");
+      startCanvas();
+    };
+    root.classList.add("is-video");
+    video.hidden = false;
+    video.loop = true;
+    video.src = cfg.introVideo;
+    var guard = setTimeout(fallback, 2500);
+    video.addEventListener("error", function () { clearTimeout(guard); fallback(); });
+    video.addEventListener("playing", function () {
+      if (started) return;
+      started = true; clearTimeout(guard);
+      run();
+      setTimeout(finish, 5000);
+      setTimeout(function () { if (finished) video.pause(); }, 6200);
+    });
+    var pr = video.play(); if (pr && pr.catch) pr.catch(function () { clearTimeout(guard); fallback(); });
+  } else {
+    startCanvas();
+  }
 
   /* ---------------- Passer l'intro ---------------- */
   function skip() {

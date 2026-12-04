@@ -13,7 +13,8 @@
     var href = "tel:" + tel.replace(/[^\d+]/g, "");
     $$("[data-call]").forEach(function (a) { a.href = href; });
     $$("[data-call-label]").forEach(function (s) { s.textContent = "Appeler · " + tel; });
-    $(".nav__call span").textContent = tel;
+    $$("[data-call-short]").forEach(function (s) { s.textContent = tel; });
+    var big = $("#contact-number"); if (big) { big.textContent = tel; big.hidden = false; }
   } else {
     var miss = $("#contact-missing"); if (miss) miss.hidden = false;
   }
@@ -28,14 +29,14 @@
   /* ---------- Services ---------- */
   var ICONS = {
     eclair: '<svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg>',
-    batterie: '<svg class="service__icon" viewBox="0 0 240 160" aria-hidden="true"><use href="#battery"/></svg>',
+    batterie: '<svg class="service__icon service__icon--battery" viewBox="0 0 240 160" aria-hidden="true"><use href="#battery"/></svg>',
     jauge: '<svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-6"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/><path d="M6.5 11.5 5 10.5M12 9V7.5M17.5 11.5l1.5-1"/></svg>',
     lieu: '<svg class="service__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>'
   };
   var sl = $("#services-list");
   if (sl && Array.isArray(C.services)) {
-    sl.innerHTML = C.services.map(function (s) {
-      return '<li class="service reveal">' + (ICONS[s.icone] || ICONS.eclair) +
+    sl.innerHTML = C.services.map(function (s, i) {
+      return '<li class="service reveal"><span class="service__n" aria-hidden="true">0' + (i + 1) + "</span>" + (ICONS[s.icone] || ICONS.eclair) +
         "<h3>" + esc(s.titre) + "</h3><p>" + esc(s.texte) + "</p>" +
         (s.prix ? '<span class="service__price">' + esc(s.prix) + "</span>" : "") + "</li>";
     }).join("");
@@ -44,8 +45,20 @@
   /* ---------- Zones ---------- */
   var zl = $("#zones-list");
   if (zl && Array.isArray(C.zones)) {
-    zl.innerHTML = C.zones.map(function (z) { return "<li><b>" + esc(z.code) + "</b>" + esc(z.nom) + "</li>"; }).join("");
+    // plaques d'immatriculation : bandeau européen « F » à gauche, numéro du département à droite
+    zl.innerHTML = C.zones.map(function (z) {
+      return '<li class="plate reveal"><span class="plate__eu" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-stars"/></svg>F</span>' +
+        '<span class="plate__name">' + esc(z.nom) + '</span><span class="plate__dep"><span class="sr-only">Département </span>' + esc(z.code) + "</span></li>";
+    }).join("");
   }
+
+  /* ---------- Bandes de chantier défilantes ---------- */
+  var phrases = (C.bande && C.bande.length) ? C.bande : ["Dépannage batterie", "Région parisienne"];
+  ["#tape-1", "#tape-2"].forEach(function (id) {
+    var t = $(id); if (!t) return;
+    var one = phrases.map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("");
+    t.innerHTML = one + one + one + one;   // contenu doublé pour une boucle sans à-coup
+  });
 
   /* ---------- Autres moyens de contact ---------- */
   var alt = $("#contact-alt"), rows = [];

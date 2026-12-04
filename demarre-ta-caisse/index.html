@@ -4,32 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Démarre Ta Caisse — Dépannage batterie en région parisienne</title>
-  <meta name="description" content="Batterie à plat ? Démarre Ta Caisse intervient sur place en région parisienne : démarrage, remplacement de batterie et diagnostic, chez vous, au parking ou au bureau.">
-  <meta name="theme-color" content="#2a1f18">
+  <meta name="description" content="Batterie à plat ? Démarre Ta Caisse intervient sur place en région parisienne : redémarrage au booster 30 €, changement de batterie sur devis, diagnostic. Chez vous, au parking ou au bureau.">
+  <meta name="theme-color" content="#1a1512">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="preload" href="assets/fonts/cinzel-normal-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cinzel-normal-latin-15.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-normal-latin-11.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
   <!-- ============================== OUVERTURE ==============================
-       Vue de drone, de nuit : la caméra plonge sur une voiture lancée sur
-       l'autoroute, « Batterie à plat ? » … « On arrive. », éclair d'énergie,
-       puis l'enseigne s'allume. Tap / clic / touche / défilement pour passer. -->
+       Vidéo de drone (si assets/video/intro.mp4 est présent, voir config.js)
+       étalonnée aux couleurs de la marque ; sinon autoroute dessinée en direct.
+       Tap / clic / touche / défilement pour passer. -->
   <div class="intro" id="intro">
     <div class="intro__cam" aria-hidden="true">
       <div class="intro__world"><canvas></canvas></div>
     </div>
+    <video class="intro__video" muted playsinline preload="auto" aria-hidden="true" hidden></video>
+    <div class="intro__grade" aria-hidden="true"></div>
     <div class="intro__fog" aria-hidden="true"></div>
+    <div class="intro__bars" aria-hidden="true"><i></i><i></i></div>
     <p class="intro__line intro__line--1" aria-hidden="true">Batterie à plat&nbsp;?</p>
     <p class="intro__line intro__line--2" aria-hidden="true">On arrive.</p>
     <div class="intro__flash" aria-hidden="true"></div>
     <button class="intro__skip" type="button">Passer l’intro</button>
   </div>
 
+  <div class="grain" aria-hidden="true"></div>
   <a class="skip" href="#services">Aller au contenu</a>
 
   <!-- ============================== NAV ============================== -->
@@ -44,13 +49,13 @@
       <a href="#zone">Zone</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn--glow btn--sm nav__call" data-call href="#contact">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span>Appeler</span>
+    <a class="btn btn--jaune btn--sm nav__call" data-call href="#contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span data-call-short>Appeler</span>
     </a>
   </header>
 
   <main>
-    <!-- ============================== HERO : l'enseigne ============================== -->
+    <!-- ============================== HERO : l'enseigne sur le mur de béton ============================== -->
     <section class="hero" id="top">
       <div class="hero__spot" aria-hidden="true"></div>
       <h1 class="sign" aria-label="Démarre ta caisse — Dépannage batterie, région parisienne">
@@ -63,74 +68,80 @@
         </span>
       </h1>
       <p class="hero__lead">Batterie à plat&nbsp;? On vient à vous et on vous remet sur la route.</p>
-      <p class="hero__price" id="hero-price" hidden><strong></strong><span></span></p>
       <div class="hero__cta">
-        <a class="btn btn--glow" data-call href="#contact">
+        <a class="btn btn--jaune" data-call href="#contact">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span data-call-label>Appeler maintenant</span>
         </a>
-        <a class="btn btn--line" href="#services"><span>Nos services</span></a>
+        <a class="btn btn--acier" href="#services"><span>Nos services</span></a>
       </div>
       <p class="hero__hours" data-horaires hidden></p>
+      <!-- étiquette de prix accrochée -->
+      <p class="tag" id="hero-price" hidden><strong></strong><span></span></p>
     </section>
+
+    <!-- bande de chantier défilante -->
+    <div class="tape-wrap" aria-hidden="true"><div class="tape"><div class="tape__track" id="tape-1"></div></div></div>
 
     <!-- ============================== SERVICES ============================== -->
     <section class="section" id="services">
       <header class="heading reveal">
-        <p class="eyebrow">Nos services</p>
+        <p class="stencil-label">// Nos services</p>
         <h2 class="glow-title">On redémarre tout</h2>
-        <span class="rule" aria-hidden="true"></span>
       </header>
       <ul class="services" id="services-list" data-stagger></ul>
     </section>
 
-    <!-- ============================== ÉTAPES ============================== -->
-    <section class="section" id="etapes">
+    <!-- ============================== ÉTAPES : marquage au sol ============================== -->
+    <section class="section steps-section" id="etapes">
       <header class="heading reveal">
-        <p class="eyebrow">Comment ça marche</p>
+        <p class="stencil-label">// Comment ça marche</p>
         <h2 class="glow-title">Trois étapes, zéro galère</h2>
-        <span class="rule" aria-hidden="true"></span>
       </header>
       <ol class="steps" data-stagger>
         <li class="step reveal">
-          <span class="step__n">1</span>
+          <span class="step__n"><span>1</span></span>
           <h3>Vous appelez</h3>
           <p>Dites-nous où se trouve le véhicule et ce qui se passe au démarrage.</p>
         </li>
         <li class="step reveal">
-          <span class="step__n">2</span>
+          <span class="step__n"><span>2</span></span>
           <h3>On arrive</h3>
           <p>Un technicien se rend sur place, avec booster et batteries neuves.</p>
         </li>
         <li class="step reveal">
-          <span class="step__n">3</span>
+          <span class="step__n"><span>3</span></span>
           <h3>Vous redémarrez</h3>
           <p>Démarrage, ou remplacement si la batterie est hors d’usage. Vous repartez.</p>
         </li>
       </ol>
     </section>
 
-    <!-- ============================== ZONE ============================== -->
+    <!-- ============================== ZONE : plaques d'immatriculation ============================== -->
     <section class="section" id="zone">
       <header class="heading reveal">
-        <p class="eyebrow">Zone d’intervention</p>
+        <p class="stencil-label">// Zone d’intervention</p>
         <h2 class="glow-title">Toute la région parisienne</h2>
-        <span class="rule" aria-hidden="true"></span>
       </header>
-      <ul class="zones reveal" id="zones-list"></ul>
+      <ul class="plates reveal" id="zones-list" data-stagger></ul>
       <p class="zones__note reveal">Vous êtes juste à côté&nbsp;? Appelez quand même, on vous dit tout de suite.</p>
     </section>
 
+    <div class="tape-wrap" aria-hidden="true"><div class="tape tape--reverse"><div class="tape__track" id="tape-2"></div></div></div>
+
     <!-- ============================== CONTACT ============================== -->
     <section class="section contact" id="contact">
-      <div class="contact__panel reveal">
-        <svg class="contact__bolt" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg>
-        <h2 class="glow-title">En panne maintenant&nbsp;?</h2>
-        <p class="contact__lead">Un appel suffit. On s’occupe du reste.</p>
-        <a class="btn btn--glow btn--xl" data-call href="#contact">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span data-call-label>Appeler maintenant</span>
-        </a>
-        <ul class="contact__alt" id="contact-alt"></ul>
-        <p class="contact__missing" id="contact-missing" hidden>Numéro de téléphone à venir.</p>
+      <div class="contact__frame reveal">
+        <div class="contact__panel">
+          <svg class="contact__bolt" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg>
+          <h2 class="glow-title">En panne maintenant&nbsp;?</h2>
+          <p class="contact__lead">Un appel suffit. On s’occupe du reste.</p>
+          <p class="contact__number" id="contact-number" hidden></p>
+          <a class="btn btn--jaune btn--xl" data-call href="#contact">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span data-call-label>Appeler maintenant</span>
+          </a>
+          <ul class="contact__alt" id="contact-alt"></ul>
+          <p class="contact__missing" id="contact-missing" hidden>Numéro de téléphone à venir.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -149,7 +160,7 @@
     <span data-call-label>Appeler maintenant</span>
   </a>
 
-  <!-- ============================== PICTOS (réutilisés) ============================== -->
+  <!-- ============================== PICTOS ============================== -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <g id="battery" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
@@ -158,11 +169,12 @@
         <rect x="32" y="47" width="176" height="86" rx="10" stroke-width="3"/>
         <path d="M131 58 104 96h19l-11 28 32-41h-19l10-25z" fill="currentColor" stroke="none"/>
       </g>
-      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s-7-6.4-7-12.2A7 7 0 0 1 19 9.8C19 15.6 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.6" r="2.6" fill="#584838"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s-7-6.4-7-12.2A7 7 0 0 1 19 9.8C19 15.6 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.6" r="2.6" fill="#3a2c22"/></symbol>
       <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2 5 14h6l-2 8 9-12h-6l2-8z" fill="currentColor"/></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 8.6c.3 2.6 2.6 5 5.4 5.6l1-1.2-1.6-1-.8.6c-1-.4-1.8-1.2-2.2-2.2l.6-.8-1-1.6z" fill="currentColor"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.6c.3 2.6 2.6 5 5.4 5.6l1-1.2-1.6-1-.8.6c-1-.4-1.8-1.2-2.2-2.2l.6-.8-1-1.6z" fill="currentColor"/></symbol>
+      <symbol id="i-stars" viewBox="0 0 24 24"><g fill="#f2c230"><circle cx="12" cy="4" r="1.2"/><circle cx="16" cy="5.1" r="1.2"/><circle cx="18.9" cy="8" r="1.2"/><circle cx="20" cy="12" r="1.2"/><circle cx="18.9" cy="16" r="1.2"/><circle cx="16" cy="18.9" r="1.2"/><circle cx="12" cy="20" r="1.2"/><circle cx="8" cy="18.9" r="1.2"/><circle cx="5.1" cy="16" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="5.1" cy="8" r="1.2"/><circle cx="8" cy="5.1" r="1.2"/></g></symbol>
     </defs>
   </svg>
 

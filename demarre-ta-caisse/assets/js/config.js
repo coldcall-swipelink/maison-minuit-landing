@@ -26,6 +26,14 @@ window.DTC = {
       texte: "Domicile, parking, bureau, parking souterrain : on intervient directement sur place." },
   ],
 
+  /* --- Ouverture -------------------------------------------------------
+     Vidéo de drone (mp4) : déposez-la dans assets/video/ et indiquez son
+     chemin ici. Laisser "" pour l'autoroute dessinée en direct.          */
+  introVideo: "",           // ex. "assets/video/intro.mp4"
+
+  /* --- Phrases des bandes de chantier défilantes ---------------------- */
+  bande: ["Dépannage batterie", "Redémarrage au booster 30 €", "Changement de batterie sur devis", "Région parisienne", "On vient à vous"],
+
   /* --- Tarif mis en avant dans l'accueil ----------------------------- */
   tarifPhare: { prix: "30 €", libelle: "le redémarrage au booster" },
 
