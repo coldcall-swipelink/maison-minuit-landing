@@ -92,9 +92,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: inset 0 0 0 1px rgba(228,111,151,.3); font-size: .85rem; font-weight: 600; color: var(--prune);
 }
 .status__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ruban); position: relative; }
-.status.is-open .status__dot { background: #3fb36b; }
+.status.is-open .status__dot { background: #9b5de5; }
 .status.is-open .status__dot::after {
-  content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #3fb36b; opacity: 0;
+  content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #9b5de5; opacity: 0;
   animation: ping 2s var(--ease) infinite;
 }
 .status.is-closed .status__dot { background: #d9566e; }
