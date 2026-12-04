@@ -270,7 +270,10 @@
 
   /* ================================================================ TÉLÉPHONE */
   var phone = window.matchMedia("(max-width: 640px)");
-  var buzz = function (ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) {} };
+  // vibration : seulement sur téléphone et après un vrai toucher (sinon le navigateur la bloque)
+  var touched = false;
+  window.addEventListener("pointerdown", function () { touched = true; }, { capture: true, passive: true });
+  var buzz = function (ms) { if (!touched || !phone.matches || !navigator.vibrate) return; try { navigator.vibrate(ms || 8); } catch (e) {} };
 
   // --- barre d'onglets : pastille qui suit la section visible
   var tabbar = $("#tabbar");
