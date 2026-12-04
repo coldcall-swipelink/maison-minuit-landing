@@ -211,12 +211,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .intro.s2 .intro__hint { opacity: 0; animation: none; transition-delay: 0s; }
 @keyframes hint { 50% { transform: translate(-50%, 5px); } }
 
-.intro__skip {
-  position: absolute; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 3;
-  border: 0; background: rgba(255,255,255,.8); color: var(--framboise); padding: .6em 1.1em; border-radius: 99px;
-  font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; transition: opacity .4s;
-}
-.intro.s2 .intro__skip { opacity: 0; }
 
 /* pluie de cœurs et d'étincelles au moment de l'ouverture */
 .intro__burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
