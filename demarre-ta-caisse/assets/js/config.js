@@ -8,7 +8,7 @@ window.DTC = {
   /* --- Coordonnées -----------------------------------------------------
      Tant que le téléphone est vide, les boutons « Appeler » mènent à la
      section Contact.                                                    */
-  telephone: "",            // ex. "06 12 34 56 78"
+  telephone: "+33 6 95 49 67 55",
   whatsapp: "",             // numéro au format international sans + ni espaces, ex. "33612345678"
   email: "",                // ex. "contact@demarretacaisse.fr"
   horaires: "",             // ex. "7j/7 · 24h/24" (laisser vide pour masquer)
@@ -27,9 +27,14 @@ window.DTC = {
   ],
 
   /* --- Ouverture -------------------------------------------------------
-     Vidéo de drone (mp4) : déposez-la dans assets/video/ et indiquez son
-     chemin ici. Laisser "" pour l'autoroute dessinée en direct.          */
-  introVideo: "",           // ex. "assets/video/intro.mp4"
+     Film d'ouverture (paysage pour ordinateur, vertical pour mobile).
+     Mettre introVideo: "" pour revenir à l'autoroute dessinée en direct. */
+  introVideo: {
+    paysage: "assets/video/intro-paysage.mp4",
+    portrait: "assets/video/intro-portrait.mp4",
+    posterPaysage: "assets/video/intro-paysage.jpg",
+    posterPortrait: "assets/video/intro-portrait.jpg",
+  },
 
   /* --- Phrases des bandes de chantier défilantes ---------------------- */
   bande: ["Dépannage batterie", "Redémarrage au booster 30 €", "Changement de batterie sur devis", "Région parisienne", "On vient à vous"],

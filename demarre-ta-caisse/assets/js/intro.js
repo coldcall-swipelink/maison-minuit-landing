@@ -338,11 +338,16 @@
       root.classList.remove("is-video"); video.hidden = true; video.removeAttribute("src");
       startCanvas();
     };
+    // version paysage ou verticale selon l'écran
+    var v = cfg.introVideo, portrait = window.innerHeight > window.innerWidth;
+    var src = typeof v === "string" ? v : (portrait ? (v.portrait || v.paysage) : (v.paysage || v.portrait));
+    var poster = typeof v === "object" ? (portrait ? v.posterPortrait : v.posterPaysage) : "";
     root.classList.add("is-video");
     video.hidden = false;
-    video.loop = true;
-    video.src = cfg.introVideo;
-    var guard = setTimeout(fallback, 2500);
+    video.loop = false;
+    if (poster) video.poster = poster;
+    video.src = src;
+    var guard = setTimeout(fallback, 3500);
     video.addEventListener("error", function () { clearTimeout(guard); fallback(); });
     video.addEventListener("playing", function () {
       if (started) return;
