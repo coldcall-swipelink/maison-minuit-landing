@@ -81,18 +81,40 @@
   </svg>
 
   <!-- ============================== OUVERTURE ==============================
-       Le paquet-cadeau se dénoue et s'ouvre sur le site.
+       Le nœud se dénoue, les rubans glissent, le papier cadeau s'ouvre sur le site.
        Une seule fois par visite ; clic, touche ou défilement pour passer. -->
   <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro__panel intro__panel--l"></div>
-    <div class="intro__panel intro__panel--r"></div>
-    <div class="intro__ribbon intro__ribbon--v"></div>
-    <div class="intro__ribbon intro__ribbon--h"></div>
-    <div class="intro__center">
-      <svg class="intro__bow" viewBox="0 0 200 160"><use href="#bow"/></svg>
+    <div class="intro__stage">
+      <div class="intro__door intro__door--l"><i class="intro__band"></i></div>
+      <div class="intro__door intro__door--r"><i class="intro__band"></i></div>
+    </div>
+    <i class="intro__vband intro__vband--t"></i>
+    <i class="intro__vband intro__vband--b"></i>
+    <div class="intro__glow"></div>
+    <div class="intro__burst" id="intro-burst"></div>
+    <svg class="intro__bow" viewBox="0 0 200 160">
+      <g class="b-tail b-tail--l"><path d="M92 86L58 150L72 142L80 158L104 92Z" fill="url(#g-ribbon-dark)" stroke="#c94a77" stroke-width="2" stroke-linejoin="round"/></g>
+      <g class="b-tail b-tail--r"><path d="M108 86L142 150L128 142L120 158L96 92Z" fill="url(#g-ribbon-dark)" stroke="#c94a77" stroke-width="2" stroke-linejoin="round"/></g>
+      <g class="b-loop b-loop--l">
+        <path d="M100 78C74 44 26 30 16 56C6 84 52 104 100 84Z" fill="url(#g-ribbon)" stroke="#c94a77" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M92 78C70 56 40 46 30 58" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+        <path d="M94 84C74 80 50 78 34 70" fill="none" stroke="#d4628a" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      </g>
+      <g class="b-loop b-loop--r">
+        <path d="M100 78C126 44 174 30 184 56C194 84 148 104 100 84Z" fill="url(#g-ribbon)" stroke="#c94a77" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M108 78C130 56 160 46 170 58" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+        <path d="M106 84C126 80 150 78 166 70" fill="none" stroke="#d4628a" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      </g>
+      <g class="b-knot">
+        <rect x="86" y="68" width="28" height="28" rx="11" fill="url(#g-ribbon)" stroke="#c94a77" stroke-width="2"/>
+        <path d="M93 76Q100 72 107 76" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      </g>
+    </svg>
+    <div class="intro__text">
       <p class="intro__title"><span>Ma petite</span><em>Gourmandise</em></p>
       <p class="intro__sub">Pâtisseries maison · Boulogne-Billancourt</p>
     </div>
+    <p class="intro__hint">Touchez le nœud</p>
     <button class="intro__skip" type="button" tabindex="-1">Passer</button>
   </div>
 

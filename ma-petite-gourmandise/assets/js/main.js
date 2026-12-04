@@ -10,32 +10,41 @@
   /* ================================================================ OUVERTURE */
   var intro = $("#intro");
   if (intro && root.classList.contains("intro-on")) {
-    var timers = [], done = false;
-    var finish = function () {
-      if (done) return; done = true;
-      timers.forEach(clearTimeout);
-      intro.classList.add("is-play", "is-untie", "is-open");
-      root.classList.remove("intro-on");
+    var started = false, timers = [];
+    var at = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
+    intro.classList.add("is-live");
+
+    // cœurs et étincelles
+    var burst = $("#intro-burst"), colors = ["#e46f97", "#f39bb9", "#b8305f", "#fff", "#fbc6d6", "#c77dff"], html = "";
+    for (var k = 0; k < 46; k++) {
+      var ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * Math.max(innerWidth, innerHeight) * .45;
+      html += '<i class="' + (k % 3 ? "h" : "s") + '" style="--s:' + (14 + Math.random() * 22).toFixed(0) + "px;--c:" + colors[k % colors.length] +
+        ";--x:" + (Math.cos(ang) * dist).toFixed(0) + "px;--y:" + (Math.sin(ang) * dist).toFixed(0) + "px;--r:" + ((Math.random() - .5) * 240).toFixed(0) +
+        "deg;--t:" + (1.1 + Math.random() * .9).toFixed(2) + "s;--d:" + (.25 + Math.random() * .35).toFixed(2) + 's"></i>';
+    }
+    burst.innerHTML = html;
+
+    var events = ["click", "keydown", "wheel", "touchstart"];
+    var open = function (fast) {
+      if (started) return; started = true;
+      timers.forEach(clearTimeout); timers = [];
+      events.forEach(function (ev) { window.removeEventListener(ev, onInput, true); });
+      intro.classList.add("s1", "s2");                         // dénouage
+      at(fast ? 380 : 560, function () { intro.classList.add("s3"); });          // ruban vertical
+      at(fast ? 760 : 1050, function () {                                        // ouverture
+        intro.classList.add("s4"); root.classList.add("intro-reveal");
+      });
+      at(fast ? 1700 : 2000, function () { intro.classList.add("s5"); });
+      at(fast ? 2500 : 2800, function () {
+        intro.remove(); root.classList.remove("intro-on", "intro-reveal");
+      });
       try { sessionStorage.setItem("mpg-intro", "1"); } catch (e) {}
-      setTimeout(function () { intro.remove(); }, 1100);
-      ["click", "keydown", "wheel", "touchmove"].forEach(function (ev) { window.removeEventListener(ev, skip, true); });
     };
-    var skip = function (e) {
-      if (done) return;
-      // un premier geste accélère : on dénoue immédiatement
-      if (!intro.classList.contains("is-untie")) {
-        timers.forEach(clearTimeout); timers = [];
-        intro.classList.add("is-play", "is-untie");
-        timers.push(setTimeout(finish, 450));
-      }
-      if (e && e.type === "keydown" && e.key === "Tab") return;
-    };
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { intro.classList.add("is-play"); });
-    });
-    timers.push(setTimeout(function () { intro.classList.add("is-untie"); }, 2000));
-    timers.push(setTimeout(finish, 2650));
-    ["click", "keydown", "wheel", "touchmove"].forEach(function (ev) { window.addEventListener(ev, skip, { capture: true, passive: true }); });
+    var onInput = function (e) { if (e.type === "keydown" && e.key === "Tab") return; open(true); };
+    events.forEach(function (ev) { window.addEventListener(ev, onInput, { capture: true, passive: true }); });
+
+    requestAnimationFrame(function () { requestAnimationFrame(function () { intro.classList.add("s1"); }); });
+    at(4300, function () { open(false); });                    // s'ouvre tout seul si on ne touche à rien
   } else if (intro) {
     intro.remove();
   }
