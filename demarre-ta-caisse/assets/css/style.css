@@ -52,10 +52,11 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* fond sombre partout, même dans le « rebond » de Safari en haut et en bas de page (plus de blanc) */
+html { -webkit-text-size-adjust: 100%; background: var(--mur-profond); overscroll-behavior-y: none; }
 html:not(.js) { scroll-behavior: smooth; }
 body {
-  margin: 0; overflow-x: hidden;
+  margin: 0; overflow-x: hidden; overscroll-behavior-y: none;
   background: var(--mur-sombre);
   color: var(--beige);
   font-family: var(--f-sans); font-weight: 400; font-size: 1.05rem; line-height: 1.65;
@@ -73,7 +74,7 @@ a { color: inherit; }
 
 /* ---------- Mur de béton brut, continu derrière toute la page ---------- */
 body::before {
-  content: ""; position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none;
+  content: ""; position: fixed; inset: -120px 0 auto; height: calc(100vh + 240px); height: calc(100lvh + 240px); z-index: -1; pointer-events: none;
   background:
     radial-gradient(ellipse 120% 80% at 50% 120%, rgba(10, 7, 5, .55), transparent 70%),
     radial-gradient(ellipse 140% 100% at 50% 50%, transparent 60%, rgba(8, 6, 4, .45) 100%),
