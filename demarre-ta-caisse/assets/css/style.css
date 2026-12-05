@@ -870,3 +870,44 @@ html.js.intro-done .hero__sweep::before { animation: headlights 10s cubic-bezier
   html.js .reveal { opacity: 1; translate: none; }
   .grain { display: none; }
 }
+
+/* =====================================================================
+   BLOG — liste et articles
+   ===================================================================== */
+.blog-page .nav__brand { opacity: 1; }
+.post-list, .post { padding: clamp(110px, 14vw, 150px) var(--gutter) 80px; }
+.post-list__lead { margin-top: 16px; color: var(--beige-doux); text-wrap: balance; }
+.post-grid { list-style: none; margin: 0 auto; padding: 0; max-width: var(--wrap); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+.post-card a {
+  display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 30px 24px 24px; text-decoration: none; position: relative;
+  background: var(--tex-pores), repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1px, transparent 1px 3px), linear-gradient(165deg, #3d3531, #24201d 70%);
+  background-size: 256px, auto, auto; border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -2px 0 rgba(0,0,0,.5), 0 26px 40px -24px rgba(0,0,0,.8);
+  transition: transform .5s var(--ease);
+}
+.post-card a::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--hazard); background-size: 22.6px 22.6px; border-radius: 4px 4px 0 0; }
+.post-card time { font-family: var(--f-cond); font-weight: 600; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--jaune); }
+.post-card h2 { font-family: var(--f-cond); font-weight: 700; font-size: 1.45rem; line-height: 1.15; text-transform: uppercase; color: var(--halo-blanc); }
+.post-card p { color: var(--beige-doux); font-size: .98rem; }
+.post-card__more { margin-top: auto; font-family: var(--f-cond); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--jaune); }
+@media (hover: hover) { .post-card a:hover { transform: translateY(-4px); } }
+.post__wrap { max-width: 720px; margin: 0 auto; }
+.post__wrap .stencil-label a { text-decoration: none; }
+.post__title { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; text-transform: uppercase; color: var(--encre); text-shadow: var(--lueur); text-wrap: balance; }
+.post__date { margin-top: 14px; font-family: var(--f-cond); letter-spacing: .1em; text-transform: uppercase; color: var(--beige-doux); }
+.post__body { margin-top: 36px; font-size: 1.08rem; line-height: 1.75; color: var(--beige); }
+.post__body p, .post__body ul { margin: 0 0 1.15em; }
+.post__body h2 { margin: 1.8em 0 .6em; font-family: var(--f-cond); font-weight: 700; font-size: 1.7rem; line-height: 1.15; text-transform: uppercase; color: var(--jaune); }
+.post__body h3 { margin: 1.4em 0 .5em; font-family: var(--f-cond); font-weight: 700; font-size: 1.3rem; color: var(--halo-blanc); }
+.post__body ul { padding-left: 1.2em; }
+.post__body li::marker { color: var(--jaune); }
+.post__body strong { color: var(--halo-blanc); }
+.post__body a { color: var(--jaune-clair); }
+.post__cta { margin-top: 48px; padding: 30px 24px; text-align: center; background: var(--tex-pores), linear-gradient(var(--mur-sombre), var(--mur-profond)); background-size: 256px, auto; box-shadow: 0 0 0 8px var(--noir), 0 0 0 14px var(--jaune); }
+.post__cta-title { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; text-transform: uppercase; color: var(--encre); text-shadow: var(--lueur); }
+.post__cta p:not(.post__cta-title) { margin: 10px 0 20px; color: var(--beige-doux); }
+.post__back { margin-top: 36px; } .post__back a { color: var(--jaune); font-family: var(--f-cond); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+@media (max-width: 760px) { .blog-page .footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); } .post__cta .btn { width: 100%; } }
+@media (max-width: 860px) { .blog-page .nav__links { display: none; } }
+
+.footer__legal a { color: inherit; }
